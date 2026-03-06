@@ -1,38 +1,9 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	let lastScrollY = 0;
-	let headerVisible = true;
+	// import { onMount } from 'svelte';
+	// let lastScrollY = 0;
+	let headerVisible = true; // Show by default
 	let isSticky = false;
 
-	onMount(() => {
-		const handleScroll = () => {
-			const currentScrollY = window.scrollY;
-			const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
-			const scrollPercentage = (currentScrollY / documentHeight) * 100;
-			
-			if (scrollPercentage <= 5) {
-				// At the top of page - hide header, not sticky
-				headerVisible = false;
-				isSticky = false;
-			} else if (scrollPercentage >= 90) {
-				// Near the bottom of page - show header, make sticky
-				headerVisible = true;
-				isSticky = true;
-			} else if (currentScrollY > 100) {
-				// In the middle of page - show header, make sticky
-				headerVisible = true;
-				isSticky = true;
-			}
-			
-			lastScrollY = currentScrollY;
-		};
-
-		window.addEventListener('scroll', handleScroll, { passive: true });
-		
-		return () => {
-			window.removeEventListener('scroll', handleScroll);
-		};
-	});
 </script>
 
 <header 

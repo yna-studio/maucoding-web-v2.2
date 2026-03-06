@@ -89,7 +89,7 @@
 	];
 
 	onMount(() => {
-		slug = $page.params.slug;
+		slug = $page.params.slug || '';
 		shareUrl = window.location.origin + window.location.pathname;
 		
 		const date = new Date(post.publishedAt);

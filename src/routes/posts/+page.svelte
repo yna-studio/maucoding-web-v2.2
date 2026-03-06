@@ -179,7 +179,7 @@
 	<meta name="description" content="Tutorial dan artikel terbaru dari komunitas MauCoding" />
 </svelte:head>
 
-<div class="min-h-screen bg-gray-50">
+<div class="min-h-screen">
 	<!-- Breadcrumb -->
 	<div class="max-w-7xl mx-auto flex justify-center px-4">
 		<Breadcrumb
@@ -191,7 +191,7 @@
 	</div>
 
 	<!-- Page Header -->
-	<div class="bg-white shadow-sm">
+	<div class="shadow-sm">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 			<div class="text-center">
 				<h1 class="text-4xl font-bold text-gray-900 mb-4">Posts</h1>

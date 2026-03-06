@@ -4,7 +4,7 @@
 	export let thumbnail: string;
 	export let duration: string;
 	export let views: string;
-	export let uploadedAt: string;
+	export let createdAt: string;
 	export let videoUrl: string;
 	export let author: string;
 	export let authorUrl: string;
@@ -47,7 +47,7 @@
 			<!-- Video Meta Info -->
 			<div class="flex items-center justify-between text-sm text-gray-500 mb-2">
 				<span>{views} views</span>
-				<span>{uploadedAt}</span>
+				<span>{createdAt}</span>
 			</div>
 			
 			<!-- Author Info -->

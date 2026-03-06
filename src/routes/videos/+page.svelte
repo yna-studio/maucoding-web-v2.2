@@ -10,7 +10,7 @@
 			thumbnail: "https://via.placeholder.com/400x225/3B82F6/FFFFFF?text=React+Hooks",
 			duration: "15:42",
 			views: "5.2k views",
-			uploadedAt: "2 hari lalu",
+			createdAt: "2 hari lalu",
 			videoUrl: "/videos/belajar-react-hooks-dari-dasar-hingga-mahir",
 			author: "John Doe",
 			authorUrl: "/author/john-doe"
@@ -21,7 +21,7 @@
 			thumbnail: "https://via.placeholder.com/400x225/10B981/FFFFFF?text=Node.js+API",
 			duration: "22:15",
 			views: "3.8k views",
-			uploadedAt: "5 hari lalu",
+			createdAt: "5 hari lalu",
 			videoUrl: "/videos/api-development-dengan-nodejs-dan-express",
 			author: "Jane Smith",
 			authorUrl: "/author/jane-smith"
@@ -32,7 +32,7 @@
 			thumbnail: "https://via.placeholder.com/400x225/8B5CF6/FFFFFF?text=TypeScript",
 			duration: "18:30",
 			views: "2.1k views",
-			uploadedAt: "1 minggu lalu",
+			createdAt: "1 minggu lalu",
 			videoUrl: "/videos/typescript-best-practices-untuk-proyek-besar",
 			author: "Alex Wong",
 			authorUrl: "/author/alex-wong"
@@ -43,7 +43,7 @@
 			thumbnail: "https://via.placeholder.com/400x225/10B981/FFFFFF?text=Vue.js+3",
 			duration: "25:18",
 			views: "4.5k views",
-			uploadedAt: "3 hari lalu",
+			createdAt: "3 hari lalu",
 			videoUrl: "/videos/vuejs-3-composition-api-tutorial",
 			author: "Sarah Johnson",
 			authorUrl: "/author/sarah-johnson"
@@ -54,7 +54,7 @@
 			thumbnail: "https://via.placeholder.com/400x225/EF4444/FFFFFF?text=Database",
 			duration: "19:45",
 			views: "6.2k views",
-			uploadedAt: "1 minggu lalu",
+			createdAt: "1 minggu lalu",
 			videoUrl: "/videos/database-optimization-strategies",
 			author: "Mike Chen",
 			authorUrl: "/author/mike-chen"
@@ -65,7 +65,7 @@
 			thumbnail: "https://via.placeholder.com/400x225/0EA5E9/FFFFFF?text=Docker",
 			duration: "31:22",
 			views: "8.7k views",
-			uploadedAt: "4 hari lalu",
+			createdAt: "4 hari lalu",
 			videoUrl: "/videos/docker-containerization-guide",
 			author: "David Lee",
 			authorUrl: "/author/david-lee"

@@ -1,6 +1,35 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import PostCard from '$lib/components/PostCard.svelte';
 	import VideoCard from '$lib/components/VideoCard.svelte';
+	import { postsApi, postHelpers, type Post } from '$lib/api/posts';
+	
+	let posts: Post[] = [];
+	let loading = true;
+	let error: string | null = null;
+	
+	console.log("Component script loaded...");
+	
+	onMount(async () => {
+		console.log("onMount called...");
+		
+		try {
+			// Fetch posts from backend API
+			const response = await postsApi.getAll({
+				page: 1,
+				limit: 9,
+				draft: false
+			});
+			posts = response.result;
+			
+			console.log("posts", posts);
+		} catch (err: any) {
+			console.error('Failed to fetch posts:', err);
+			error = 'Gagal memuat postingan. Silakan coba lagi.';
+		} finally {
+			loading = false;
+		}
+	});
 </script>
 
 <section class="max-w-7xl mx-auto px-16 py-8 flex justify-center">
@@ -80,63 +109,38 @@
 			</p>
 		</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-			<PostCard
-				title="Membangun Aplikasi Web Modern dengan React Hooks dan State Management"
-				excerpt="Pelajari cara membangun aplikasi web yang interaktif dan responsif menggunakan React Hooks terbaru. Tutorial ini akan membahas useState, useEffect, dan custom hooks untuk mengelola state aplikasi dengan efisien."
-				thumbnail="from-blue-400 to-indigo-600"
-				author="John Doe"
-				authorUrl="/author/john-doe"
-				date="2 hari lalu"
-				readTime="5 min read"
-				views="1.2k views"
-				tags={[
-					{ name: 'JavaScript', url: '/posts?tag=javascript', color: 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200' },
-					{ name: 'React', url: '/posts?tag=react', color: 'bg-green-100 text-green-800 hover:bg-green-200' }
-				]}
-				postUrl="/posts/membangun-aplikasi-web-modern-dengan-react-hooks-dan-state-management"
-			/>
-			<PostCard
-				title="Membangun Aplikasi Web Modern dengan React Hooks dan State Management"
-				excerpt="Pelajari cara membangun aplikasi web yang interaktif dan responsif menggunakan React Hooks terbaru. Tutorial ini akan membahas useState, useEffect, dan custom hooks untuk mengelola state aplikasi dengan efisien."
-				thumbnail="from-blue-400 to-indigo-600"
-				author="John Doe"
-				authorUrl="/author/john-doe"
-				date="2 hari lalu"
-				readTime="5 min read"
-				views="1.2k views"
-				tags={[
-					{ name: 'JavaScript', url: '/posts?tag=javascript', color: 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200' },
-					{ name: 'React', url: '/posts?tag=react', color: 'bg-green-100 text-green-800 hover:bg-green-200' }
-				]}
-				postUrl="/posts/membangun-aplikasi-web-modern-dengan-react-hooks-dan-state-management"
-			/>
-			<PostCard
-				title="Membangun Aplikasi Web Modern dengan React Hooks dan State Management"
-				excerpt="Pelajari cara membangun aplikasi web yang interaktif dan responsif menggunakan React Hooks terbaru. Tutorial ini akan membahas useState, useEffect, dan custom hooks untuk mengelola state aplikasi dengan efisien."
-				thumbnail="from-blue-400 to-indigo-600"
-				author="John Doe"
-				authorUrl="/author/john-doe"
-				date="2 hari lalu"
-				readTime="5 min read"
-				views="1.2k views"
-				tags={[
-					{ name: 'JavaScript', url: '/posts?tag=javascript', color: 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200' },
-					{ name: 'React', url: '/posts?tag=react', color: 'bg-green-100 text-green-800 hover:bg-green-200' }
-				]}
-				postUrl="/posts/membangun-aplikasi-web-modern-dengan-react-hooks-dan-state-management"
-			/>
-		</div>
-
-		<!-- View All Posts Button -->
-		<div class="text-center mt-12">
-			<a
-				href="/posts"
-				class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
-			>
-				Lihat Semua Posts
-			</a>
-		</div>
+		<!-- Loading State -->
+		{#if loading}
+			<div class="flex justify-center items-center py-16">
+				<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+			</div>
+		{:else if error}
+			<div class="text-center py-16">
+				<p class="text-red-600 text-lg">{error}</p>
+			</div>
+		{:else if posts.length === 0}
+			<div class="text-center py-16">
+				<p class="text-gray-600 text-lg">Belum ada postingan tersedia.</p>
+			</div>
+		{:else}
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+				{#each posts as post}
+					<PostCard
+						title={post.title}
+						excerpt={postHelpers.getExcerpt(post.content)}
+						thumbnail={postHelpers.getFeaturedImage(post)}
+						author={post.author.username}
+						authorUrl={`/author/${post.author.username}`}
+						authorAvatar={post.author.avatar?.small || '/images/default-avatar.png'}
+						date={postHelpers.formatDate(post.created_on)}
+						readTime={postHelpers.getReadingTime(post.content)}
+						views={`${post.views} views`}
+						tags={post.tags}
+						postUrl={postHelpers.getPostUrl(post)}
+					/>
+				{/each}
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -152,37 +156,15 @@
 
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 			<VideoCard
-				title="Belajar React Hooks dari Dasar hingga Mahir"
-				description="Tutorial lengkap React Hooks mulai dari useState, useEffect hingga custom hooks untuk membangun aplikasi modern."
-				thumbnail="https://via.placeholder.com/400x225/3B82F6/FFFFFF?text=React+Hooks"
-				duration="15:42"
-				views="5.2k views"
-				uploadedAt="2 hari lalu"
-				videoUrl="/videos/belajar-react-hooks-dari-dasar-hingga-mahir"
+				title="React Hooks Tutorial - Complete Guide 2024"
+				description="Complete guide to React Hooks in 2024"
+				thumbnail="https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE="
 				author="John Doe"
 				authorUrl="/author/john-doe"
-			/>
-			<VideoCard
-				title="API Development dengan Node.js dan Express"
-				description="Panduan lengkap membangun RESTful API menggunakan Node.js, Express, dan MongoDB untuk aplikasi backend."
-				thumbnail="https://via.placeholder.com/400x225/10B981/FFFFFF?text=Node.js+API"
-				duration="22:15"
-				views="3.8k views"
-				uploadedAt="5 hari lalu"
-				videoUrl="/videos/api-development-dengan-nodejs-dan-express"
-				author="Jane Smith"
-				authorUrl="/author/jane-smith"
-			/>
-			<VideoCard
-				title="TypeScript Best Practices untuk Proyek Besar"
-				description="Tips dan trik menggunakan TypeScript secara efektif dalam proyek skala besar dengan team collaboration."
-				thumbnail="https://via.placeholder.com/400x225/8B5CF6/FFFFFF?text=TypeScript"
-				duration="18:30"
-				views="2.1k views"
-				uploadedAt="1 minggu lalu"
-				videoUrl="/videos/typescript-best-practices-untuk-proyek-besar"
-				author="Alex Wong"
-				authorUrl="/author/alex-wong"
+				createdAt="3 hari lalu"
+				duration="25:30"
+				views="15.2k views"
+				videoUrl="/videos/react-hooks-tutorial-complete-guide-2024"
 			/>
 		</div>
 
