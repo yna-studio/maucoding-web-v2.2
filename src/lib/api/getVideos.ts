@@ -76,7 +76,7 @@ export const getVideos = {
 	// Get latest videos
 	getLatest: async (limit: number = 9): Promise<Video[]> => {
 		try {
-			const response = await videosApi.getAll({ limit, page: 1 });
+			const response = await videosApi.getAll({ limit, page: 0 });
 			return response.result || [];
 		} catch (error) {
 			console.error('Failed to fetch latest videos:', error);
@@ -87,7 +87,7 @@ export const getVideos = {
 	// Get videos by tag
 	getByTag: async (tag: string, limit: number = 9): Promise<Video[]> => {
 		try {
-			const response = await videosApi.getAll({ tag, limit, page: 1 });
+			const response = await videosApi.getAll({ tag, limit, page: 0 });
 			return response.result || [];
 		} catch (error) {
 			console.error(`Failed to fetch videos by tag "${tag}":`, error);
@@ -98,7 +98,7 @@ export const getVideos = {
 	// Get videos by author
 	getByAuthor: async (username: string, limit: number = 9): Promise<Video[]> => {
 		try {
-			const response = await videosApi.getAll({ username, limit, page: 1 });
+			const response = await videosApi.getAll({ username, limit, page: 0 });
 			return response.result || [];
 		} catch (error) {
 			console.error(`Failed to fetch videos by author "${username}":`, error);
@@ -109,7 +109,7 @@ export const getVideos = {
 	// Search videos
 	search: async (searchTerm: string, limit: number = 9): Promise<Video[]> => {
 		try {
-			const response = await videosApi.getAll({ search: searchTerm, limit, page: 1 });
+			const response = await videosApi.getAll({ search: searchTerm, limit, page: 0 });
 			return response.result || [];
 		} catch (error) {
 			console.error(`Failed to search videos: "${searchTerm}"`, error);
@@ -128,7 +128,7 @@ export const getVideos = {
 	},
 
 	// Get paginated videos
-	getPaginated: async (page: number = 1, limit: number = 9): Promise<{ videos: Video[], total: number }> => {
+	getPaginated: async (page: number = 0, limit: number = 9): Promise<{ videos: Video[], total: number }> => {
 		try {
 			const response = await videosApi.getAll({ page, limit });
 			return {

@@ -36,8 +36,12 @@ export interface Post {
 export interface PostsQuery {
 	page?: number;
 	limit?: number;
-	tag?: string;
 	username?: string;
+	featured?: boolean;
+	notid?: string;
+	lastupdatedon?: number;
+	tag?: string;
+	keyword?: string;
 	draft?: boolean;
 }
 
@@ -56,8 +60,12 @@ export const postsApi = {
 		// Add query parameters if they exist
 		if (query.page !== undefined) params.append('page', query.page.toString());
 		if (query.limit !== undefined) params.append('limit', query.limit.toString());
-		if (query.tag) params.append('tag', query.tag);
 		if (query.username) params.append('username', query.username);
+		if (query.featured !== undefined) params.append('featured', query.featured.toString());
+		if (query.notid) params.append('notid', query.notid);
+		if (query.lastupdatedon !== undefined) params.append('lastupdatedon', query.lastupdatedon.toString());
+		if (query.tag) params.append('tag', query.tag);
+		if (query.keyword) params.append('keyword', query.keyword);
 		if (query.draft !== undefined) params.append('draft', query.draft.toString());
 		
 		const queryString = params.toString();
@@ -68,7 +76,7 @@ export const postsApi = {
 
 	// Fetch single post by slug or ID
 	getById: async (id: string): Promise<Post> => {
-		return await apiClient.get(`/posts/${id}`) as unknown as Post;
+		return await apiClient.get(`/post/${id}`) as unknown as Post;
 	},
 
 	// Create new post
@@ -108,69 +116,50 @@ export const postsApi = {
 
 	// Search posts
 	search: async (searchTerm: string, query: PostsQuery = {}): Promise<PostsResponse> => {
-		const params = new URLSearchParams();
-		
-		if (query.page !== undefined) params.append('page', query.page.toString());
-		if (query.limit !== undefined) params.append('limit', query.limit.toString());
-		if (query.tag) params.append('tag', query.tag);
-		if (query.username) params.append('username', query.username);
-		if (query.draft !== undefined) params.append('draft', query.draft.toString());
-		params.append('search', searchTerm);
-		
-		const queryString = params.toString();
-		const url = queryString ? `/posts/search?${queryString}` : '/posts/search';
-		
-		return await apiClient.get(url) as unknown as PostsResponse;
+		return await postsApi.getAll({ ...query, keyword: searchTerm });
 	},
 };
 
 // Helper functions for common operations
 export const postHelpers = {
+	// Get post by ID
+	getById: async (postId: string): Promise<Post> => {
+		const response = await postsApi.getById(postId);
+		return response;
+	},
+
 	// Format date for display
 	formatDate: (timestamp: number): string => {
 		const date = new Date(timestamp * 1000);
-		const options: Intl.DateTimeFormatOptions = {
+		return date.toLocaleDateString('id-ID', {
 			year: 'numeric',
 			month: 'long',
 			day: 'numeric'
-		};
-		return date.toLocaleDateString('id-ID', options);
+		});
 	},
 
-	// Generate post URL
-	getPostUrl: (post: Post): string => {
-		return `/posts/${post._id}`;
-	},
-
-	// Get reading time in minutes
+	// Get reading time from content
 	getReadingTime: (content: string): string => {
 		const wordsPerMinute = 200;
-		const words = content.trim().split(/\s+/).length;
+		const words = content.replace(/<[^>]*>/g, '').split(/\s+/).length;
 		const minutes = Math.ceil(words / wordsPerMinute);
 		return `${minutes} min read`;
 	},
 
-	// Strip HTML and get first 3 lines for excerpt
-	getExcerpt: (content: string, maxLength: number = 150): string => {
-		// Remove HTML tags
-		const textContent = content.replace(/<[^>]*>/g, '');
-		const words = textContent.trim().split(/\s+/);
-		
-		// Get first 3 words
-		const excerptWords = words.slice(0, 25).join(' ');
-		return excerptWords + (words.length > 3 ? '...' : '');
+	// Get post URL
+	getPostUrl: (post: Post): string => {
+		return `/post/${post._id}`;
 	},
 
-	// Check if post is published
-	isPublished: (post: Post): boolean => !post.draft,
-
-	// Get featured image
-	getFeaturedImage: (post: Post): string => {
-		return post.image?.small || '/images/default-post-thumbnail.jpg';
+	// Get excerpt from content (first 25 words)
+	getExcerpt: (content: string): string => {
+		const plainText = content.replace(/<[^>]*>/g, '');
+		const words = plainText.split(/\s+/).slice(0, 25);
+		return words.join(' ') + (words.length >= 25 ? '...' : '');
 	},
 
 	// Generate slug from nospace title
 	getSlug: (post: Post): string => {
 		return post.nospace_title || post.title.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
-	},
+	}
 };

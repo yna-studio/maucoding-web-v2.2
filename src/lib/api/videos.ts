@@ -35,6 +35,7 @@ export interface VideosResponse {
 // Videos query interface
 export interface VideosQuery {
 	page?: number;
+	offset?: number;
 	limit?: number;
 	search?: string;
 	tag?: string;

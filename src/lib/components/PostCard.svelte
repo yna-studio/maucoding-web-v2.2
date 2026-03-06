@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
-
+	
 	export let title: string;
 	export let excerpt: string;
 	export let thumbnail: string;
@@ -12,11 +12,26 @@
 	export let views: string;
 	export let tags: string[];
 	export let postUrl: string;
+	export let id: string;
+	
+	// Function to convert title to kebab case and append ID
+	function generatePostUrl(title: string, id: string): string {
+		const kebabTitle = title
+			.toLowerCase()
+			.replace(/[^a-z0-9\s-]/g, '') // Remove special characters
+			.replace(/\s+/g, '-') // Replace spaces with hyphens
+			.replace(/-+/g, '-') // Replace multiple hyphens with single
+			.trim(); // Remove leading/trailing spaces and hyphens
+		
+		return `/post/${kebabTitle}-${id}`;
+	}
+	
+	$: postPageUrl = generatePostUrl(title, id);
 </script>
 
 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
 	<!-- Thumbnail -->
-	<a href={postUrl} class="block">
+	<a href={postPageUrl} class="block">
 		<div style="background-image: url('{thumbnail}')" class="h-48 bg-gradient-to-br bg-cover"></div>
 	</a>
 	
@@ -26,7 +41,7 @@
 			{#each tags.slice(0, 2) as tag}
 				<button
 					type="button"
-					on:click={() => goto(`/posts?tag=${encodeURIComponent(tag)}`) }
+					on:click|stopPropagation={() => window.location.href = `/posts?tag=${encodeURIComponent(tag)}`}
 					class="inline-block bg-indigo-100 text-indigo-800 hover:bg-indigo-200 text-xs px-3 py-1 rounded-full transition-colors"
 				>
 					{tag}
@@ -40,7 +55,7 @@
 		</div>
 		
 		<!-- Short Content -->
-		<a href={postUrl} class="block">
+		<a href={postPageUrl} class="block">
 			<h3 class="text-xl font-semibold text-gray-900 mb-3 line-clamp-3 leading-tight hover:text-indigo-600 transition-colors">
 				{title}
 			</h3>

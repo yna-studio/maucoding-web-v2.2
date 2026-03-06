@@ -29,14 +29,14 @@
 			// Fetch posts and videos in parallel
 			const [postsResponse, videosResponse] = await Promise.all([
 				postsApi.getAll({
-					page: 1,
+					page: 0,
 					limit: 9,
 					draft: false
 				}),
 				getVideos.getLatest(9)
 			]);
 			
-			posts = postsResponse.result;
+			posts = postsResponse?.result;
 			videos = videosResponse;
 			
 			console.log("posts", posts);
@@ -112,9 +112,10 @@
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 				{#each posts as post}
 					<PostCard
+						id={post._id}
 						title={post.title}
 						excerpt={postHelpers.getExcerpt(post.content)}
-						thumbnail={postHelpers.getFeaturedImage(post)}
+						thumbnail={post.image.small}
 						author={post.author.username}
 						authorUrl={`/author/${post.author.username}`}
 						authorAvatar={post.author.avatar?.small || '/images/default-avatar.png'}
@@ -180,9 +181,10 @@
 				<!-- Videos grid -->
 				{#each videos as video}
 					<VideoCard
+						id={video._id}
 						title={video.title}
 						description={video.description}
-						thumbnail={video.thumbnails}
+						thumbnail={videoHelpers.getFeaturedThumbnail(video)}
 						author={videoHelpers.getAuthorName(video)}
 						authorUrl={videoHelpers.getAuthorUrl(video)}
 						authorAvatar={videoHelpers.getAuthorAvatar(video)}
