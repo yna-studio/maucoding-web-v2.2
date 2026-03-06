@@ -1,18 +1,27 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	let lastScrollY = 0;
-	let headerVisible = false;
+	let headerVisible = true;
+	let isSticky = false;
 
 	onMount(() => {
 		const handleScroll = () => {
 			const currentScrollY = window.scrollY;
+			const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+			const scrollPercentage = (currentScrollY / documentHeight) * 100;
 			
-			if (currentScrollY <= 10) {
-				// At the top of the page
+			if (scrollPercentage <= 5) {
+				// At the top of page - hide header, not sticky
 				headerVisible = false;
-			} else if (currentScrollY > lastScrollY) {
-				// Scrolling down
+				isSticky = false;
+			} else if (scrollPercentage >= 90) {
+				// Near the bottom of page - show header, make sticky
 				headerVisible = true;
+				isSticky = true;
+			} else if (currentScrollY > 100) {
+				// In the middle of page - show header, make sticky
+				headerVisible = true;
+				isSticky = true;
 			}
 			
 			lastScrollY = currentScrollY;
@@ -27,9 +36,14 @@
 </script>
 
 <header 
-	class="bg-white shadow-sm border-b border-gray-200 fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-in-out"
-	class:translate-y-0={headerVisible}
-	class:-translate-y-full={!headerVisible}
+	class="bg-white shadow-sm border-b border-gray-200 transition-all duration-300 ease-in-out"
+	class:fixed={isSticky}
+	class:translate-y-0={headerVisible && !isSticky}
+	class:-translate-y-full={!headerVisible && !isSticky}
+	class:top-0={isSticky}
+	class:left-0={isSticky}
+	class:right-0={isSticky}
+	class:z-50={isSticky}
 >
 	<nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex justify-between items-center h-16">

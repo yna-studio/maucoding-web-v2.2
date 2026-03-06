@@ -1,42 +1,162 @@
-# sv
+# MauCoding Web v2.2
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Platform belajar coding dan berbagi pengetahuan programming untuk developer Indonesia.
 
-## Creating a project
+## Prerequisites
 
-If you're seeing this, you've probably already done this step. Congrats!
+Before running this project, make sure you have the following installed:
 
-```sh
-# create a new project
-npx sv create my-app
+### Required Software
+
+- **Node.js** (v18.0.0 or higher)
+  ```bash
+  # Check your Node.js version
+  node --version
+  
+  # Install Node.js from https://nodejs.org if not installed
+  ```
+
+- **pnpm** (v8.0.0 or higher)
+  ```bash
+  # Install pnpm globally
+  npm install -g pnpm
+  
+  # Or check if already installed
+  pnpm --version
+  ```
+
+## Framework & Technology Stack
+
+This project is built with:
+
+### Frontend Framework
+- **SvelteKit** - Full-stack web framework for Svelte
+- **Svelte 5** - Reactive UI library
+- **TypeScript** - Type-safe JavaScript
+
+### Styling & UI
+- **Tailwind CSS** - Utility-first CSS framework
+- **PostCSS** - CSS transformation tool
+- **Autoprefixer** - CSS vendor prefixing
+
+### Development Tools
+- **Vite** - Build tool and development server
+- **ESLint** - Code linting and formatting
+- **Prettier** - Code formatting
+- **Svelte Check** - TypeScript and Svelte type checking
+
+### Package Manager
+- **pnpm** - Fast, disk space efficient package manager
+
+## Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yna-studio/maucoding-web-v2.2.git
+cd maucoding-web-v2.2
 ```
 
-To recreate this project with the same configuration:
+### 2. Install Dependencies
 
-```sh
-# recreate this project
-pnpm dlx sv@0.12.5 create --template minimal --types ts --add prettier eslint --install pnpm maucoding-web-v2.2
+```bash
+pnpm install
 ```
 
-## Developing
+### 3. Start Development Server
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+```bash
+pnpm dev
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+# Or open in browser automatically
+pnpm dev -- --open
 ```
 
-## Building
+The application will be available at `http://localhost:5173`
 
-To create a production version of your app:
+## Available Scripts
 
-```sh
-npm run build
+```bash
+# Start development server
+pnpm dev
+
+# Build for production
+pnpm build
+
+# Preview production build
+pnpm preview
+
+# Run type checking
+pnpm check
+
+# Run type checking in watch mode
+pnpm check:watch
+
+# Run linting
+pnpm lint
+
+# Format code
+pnpm format
+
+# Sync SvelteKit
+pnpm prepare
 ```
 
-You can preview the production build with `npm run preview`.
+## Project Structure
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```
+src/
+├── lib/
+│   ├── components/     # Reusable Svelte components
+│   │   ├── Header.svelte
+│   │   ├── Footer.svelte
+│   │   ├── PostCard.svelte
+│   │   └── VideoCard.svelte
+│   └── index.ts        # Library entry point
+├── routes/
+│   ├── +layout.svelte   # Root layout
+│   ├── +page.svelte      # Home page
+│   └── posts/
+│       └── +page.svelte  # Posts listing page
+├── app.html             # HTML template
+└── app.d.ts           # TypeScript declarations
+```
+
+## Building for Production
+
+To create a production version of the app:
+
+```bash
+pnpm build
+```
+
+This will create a `build` directory with the optimized application.
+
+## Preview Production Build
+
+```bash
+pnpm preview
+```
+
+## Deployment
+
+This project uses `@sveltejs/adapter-auto` for deployment. The adapter automatically detects the deployment environment and configures the build accordingly.
+
+Supported deployment platforms include:
+- Vercel
+- Netlify
+- Cloudflare Pages
+- AWS Amplify
+- And more...
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.

@@ -3,7 +3,7 @@
 	import VideoCard from '$lib/components/VideoCard.svelte';
 </script>
 
-<section class="py-16 flex justify-center">
+<section class="max-w-7xl mx-auto px-16 py-8 flex justify-center">
 <img src="/images/MAUCODING-wide-large.svg" alt="MauCoding Large" />
 </section>
 
