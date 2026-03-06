@@ -28,9 +28,9 @@
 				</div>
 			</div>
 			<!-- Duration Badge -->
-			<div class="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded">
+			<!-- <div class="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded">
 				{duration}
-			</div>
+			</div> -->
 		</div>
 		
 		<div class="p-4">
@@ -46,7 +46,7 @@
 			
 			<!-- Video Meta Info -->
 			<div class="flex items-center justify-between text-sm text-gray-500 mb-2">
-				<span>{views} views</span>
+				<span>{views}</span>
 				<span>{createdAt}</span>
 			</div>
 			
@@ -55,10 +55,9 @@
 				<div class="w-6 h-6 bg-gray-300 rounded-full flex-shrink-0"></div>
 				<button
 					type="button"
-					on:click={() => window.location.href = authorUrl}
 					class="text-sm text-gray-700 hover:text-indigo-600 transition-colors"
 				>
-					{author}
+					MauCoding
 				</button>
 			</div>
 		</div>

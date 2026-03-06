@@ -1,31 +1,49 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import PostCard from '$lib/components/PostCard.svelte';
 	import VideoCard from '$lib/components/VideoCard.svelte';
 	import { postsApi, postHelpers, type Post } from '$lib/api/posts';
+	import { getVideos, videoHelpers, type Video } from '$lib/api/getVideos';
 	
 	let posts: Post[] = [];
+	let videos: Video[] = [];
 	let loading = true;
 	let error: string | null = null;
 	
-	console.log("Component script loaded...");
+	// Popular topics data
+	// TODO: get data from BE
+	const popularTopics = [
+		{ name: "react", count: 15 },
+		{ name: "vue", count: 12 },
+		{ name: "typescript", count: 8 },
+		{ name: "svelte", count: 10 },
+		{ name: "automation", count: 6 },
+		{ name: "puppetter", count: 4 },
+		{ name: "golang", count: 7 },
+		{ name: "unit testing", count: 9 }
+	];
 	
 	onMount(async () => {
-		console.log("onMount called...");
-		
 		try {
-			// Fetch posts from backend API
-			const response = await postsApi.getAll({
-				page: 1,
-				limit: 9,
-				draft: false
-			});
-			posts = response.result;
+			// Fetch posts and videos in parallel
+			const [postsResponse, videosResponse] = await Promise.all([
+				postsApi.getAll({
+					page: 1,
+					limit: 9,
+					draft: false
+				}),
+				getVideos.getLatest(9)
+			]);
+			
+			posts = postsResponse.result;
+			videos = videosResponse;
 			
 			console.log("posts", posts);
+			console.log("videos", videos);
 		} catch (err: any) {
-			console.error('Failed to fetch posts:', err);
-			error = 'Gagal memuat postingan. Silakan coba lagi.';
+			console.error('Failed to fetch content:', err);
+			error = 'Gagal memuat konten. Silakan coba lagi.';
 		} finally {
 			loading = false;
 		}
@@ -41,60 +59,15 @@
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="text-center mb-12">
 			<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Topik Populer</h2>
-			<!-- <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-				Temukan kompetisi berdasarkan topik yang kamu minati
-			</p> -->
 		</div>
 		
 		<div class="flex flex-wrap justify-center gap-3">
-			<a href="/posts?tag=giveaway" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">giveaway</span>
-				<span class="ml-2 text-gray-500 text-sm">(13)</span>
-			</a>
-			<a href="/posts?tag=instagram" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">instagram</span>
-				<span class="ml-2 text-gray-500 text-sm">(10)</span>
-			</a>
-			<a href="/posts?tag=iphone" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">iphone</span>
-				<span class="ml-2 text-gray-500 text-sm">(9)</span>
-			</a>
-			<a href="/posts?tag=android" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">android</span>
-				<span class="ml-2 text-gray-500 text-sm">(8)</span>
-			</a>
-			<a href="/posts?tag=smartphone" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">smartphone</span>
-				<span class="ml-2 text-gray-500 text-sm">(7)</span>
-			</a>
-			<a href="/posts?tag=ramadan-1447-h" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">ramadan 1447 h</span>
-				<span class="ml-2 text-gray-500 text-sm">(7)</span>
-			</a>
-			<a href="/posts?tag=tahun-baru-2026" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">tahun baru 2026</span>
-				<span class="ml-2 text-gray-500 text-sm">(5)</span>
-			</a>
-			<a href="/posts?tag=kaos" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">kaos</span>
-				<span class="ml-2 text-gray-500 text-sm">(3)</span>
-			</a>
-			<a href="/posts?tag=iphone-17-pro-max" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">iphone 17 pro max</span>
-				<span class="ml-2 text-gray-500 text-sm">(3)</span>
-			</a>
-			<a href="/posts?tag=laptop" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">laptop</span>
-				<span class="ml-2 text-gray-500 text-sm">(3)</span>
-			</a>
-			<a href="/posts?tag=smartwatch" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">smartwatch</span>
-				<span class="ml-2 text-gray-500 text-sm">(3)</span>
-			</a>
-			<a href="/posts?tag=tablet" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
-				<span class="text-gray-800 font-medium">tablet</span>
-				<span class="ml-2 text-gray-500 text-sm">(3)</span>
-			</a>
+			{#each popularTopics as topic}
+				<a href="/posts?tag={topic.name}" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
+					<span class="text-gray-800 font-medium">{topic.name}</span>
+					<span class="ml-2 text-gray-500 text-sm">({topic.count})</span>
+				</a>
+			{/each}
 		</div>
 	</div>
 </section>
@@ -111,8 +84,21 @@
 
 		<!-- Loading State -->
 		{#if loading}
-			<div class="flex justify-center items-center py-16">
-				<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+				{#each Array(3) as _}
+					<div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+						<div class="h-48 bg-gray-300"></div>
+						<div class="p-6">
+							<div class="h-4 bg-gray-300 rounded mb-2"></div>
+							<div class="h-3 bg-gray-300 rounded mb-2"></div>
+							<div class="h-3 bg-gray-300 rounded w-3/4 mb-4"></div>
+							<div class="flex justify-between items-center">
+								<div class="h-3 bg-gray-300 rounded w-20"></div>
+								<div class="h-3 bg-gray-300 rounded w-16"></div>
+							</div>
+						</div>
+					</div>
+				{/each}
 			</div>
 		{:else if error}
 			<div class="text-center py-16">
@@ -142,6 +128,16 @@
 			</div>
 		{/if}
 	</div>
+	
+	<!-- View All Posts Button -->
+	<div class="text-center mt-12">
+		<button
+			on:click={() => goto('/posts')}
+			class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
+		>
+			Postingan Lainnya
+		</button>
+	</div>
 </section>
 
 <!-- Latest Videos Section -->
@@ -153,29 +149,61 @@
 				Tutorial video terbaru dari komunitas MauCoding
 			</p>
 		</div>
-
+		
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-			<VideoCard
-				title="React Hooks Tutorial - Complete Guide 2024"
-				description="Complete guide to React Hooks in 2024"
-				thumbnail="https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE="
-				author="John Doe"
-				authorUrl="/author/john-doe"
-				createdAt="3 hari lalu"
-				duration="25:30"
-				views="15.2k views"
-				videoUrl="/videos/react-hooks-tutorial-complete-guide-2024"
-			/>
+			{#if loading}
+				<!-- Loading skeleton for videos -->
+				{#each Array(3) as _}
+					<div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+						<div class="h-48 bg-gray-300"></div>
+						<div class="p-4">
+							<div class="h-4 bg-gray-300 rounded mb-2"></div>
+							<div class="h-3 bg-gray-300 rounded mb-4"></div>
+							<div class="flex justify-between items-center">
+								<div class="h-3 bg-gray-300 rounded w-20"></div>
+								<div class="h-3 bg-gray-300 rounded w-16"></div>
+							</div>
+						</div>
+					</div>
+				{/each}
+			{:else if error}
+				<!-- Error state for videos -->
+				<div class="col-span-full text-center py-8">
+					<p class="text-red-600">{error}</p>
+				</div>
+			{:else if videos.length === 0}
+				<!-- No videos state -->
+				<div class="col-span-full text-center py-8">
+					<p class="text-gray-600 text-lg">Belum ada video tersedia.</p>
+				</div>
+			{:else}
+				<!-- Videos grid -->
+				{#each videos as video}
+					<VideoCard
+						title={video.title}
+						description={video.description}
+						thumbnail={video.thumbnails}
+						author={videoHelpers.getAuthorName(video)}
+						authorUrl={videoHelpers.getAuthorUrl(video)}
+						authorAvatar={videoHelpers.getAuthorAvatar(video)}
+						createdAt={videoHelpers.formatDate(video.createdAt)}
+						duration={videoHelpers.getDuration(video)}
+						views={videoHelpers.formatViews(video.views)}
+						videoUrl={videoHelpers.getEmbedUrl(video)}
+						tags={videoHelpers.getTags(video)}
+					/>
+				{/each}
+			{/if}
 		</div>
-
+		
 		<!-- View All Videos Button -->
 		<div class="text-center mt-12">
-			<a
-				href="/videos"
-				class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+			<button
+				on:click={() => goto('/videos')}
+				class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
 			>
-				Lihat Semua Videos
-			</a>
+				Video Lainnya
+			</button>
 		</div>
 	</div>
 </section>
