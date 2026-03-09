@@ -37,6 +37,6 @@ pnpm build
 
 # Restart PM2
 echo "Restarting PM2..."
-pm2 start maucoding-web -- --port 20261
+pm2 start maucoding-web -- --port 20262
 
 echo "Deployment completed successfully!"
