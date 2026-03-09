@@ -6,5 +6,10 @@ export default defineConfig({
 	server: {
 		port: 20262,
 		host: true
+	},
+	preview: {
+		port: 20262,
+		host: true,
+		allowedHosts: ['maucoding.com', 'www.maucoding.com', 'localhost', '127.0.0.1']
 	}
 });
