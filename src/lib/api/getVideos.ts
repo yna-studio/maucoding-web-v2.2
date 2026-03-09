@@ -5,7 +5,7 @@ export const videoHelpers = {
 	// Format date for display
 	formatDate: (dateString: string): string => {
 		if (!dateString) return 'Unknown date';
-		
+
 		const date = new Date(dateString);
 		return date.toLocaleDateString('id-ID', {
 			year: 'numeric',
@@ -14,14 +14,11 @@ export const videoHelpers = {
 		});
 	},
 
-	// Generate video URL
-	getVideoUrl: (video: Video): string => {
-		return `/videos/${video._id}`;
-	},
-
 	// Get featured thumbnail
 	getFeaturedThumbnail: (video: Video): string => {
-		return video.thumbnails?.original || video.thumbnails?.small || '/images/default-video-thumbnail.jpg';
+		return (
+			video.thumbnails?.original || video.thumbnails?.small || '/images/default-video-thumbnail.jpg'
+		);
 	},
 
 	// Get reading time from video duration
@@ -68,6 +65,17 @@ export const videoHelpers = {
 	// Check if video is published
 	isPublished: (video: Video): boolean => {
 		return video.published === 'MauCoding'; // Assuming published status
+	},
+
+	// Generate video URL from title and ID
+	getVideoUrl: (video: Video): string => {
+		const titleSlug = video.title
+			.toLowerCase()
+			.replace(/[^a-z0-9\s-]/g, '')
+			.replace(/\s+/g, '-')
+			.replace(/-+/g, '-')
+			.trim('-');
+		return `/video/${titleSlug}-${video._id}`;
 	}
 };
 
@@ -128,7 +136,10 @@ export const getVideos = {
 	},
 
 	// Get paginated videos
-	getPaginated: async (page: number = 0, limit: number = 9): Promise<{ videos: Video[], total: number }> => {
+	getPaginated: async (
+		page: number = 0,
+		limit: number = 9
+	): Promise<{ videos: Video[]; total: number }> => {
 		try {
 			const response = await videosApi.getAll({ page, limit });
 			return {

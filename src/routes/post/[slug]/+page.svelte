@@ -19,7 +19,7 @@
 	function getIdFromSlug(slug: string): string {
 		const parts = slug.split('-');
 		const id = parts[parts.length - 1] || '';
-		console.log("id", id);
+		console.log('id', id);
 		return id;
 	}
 
@@ -32,8 +32,6 @@
 		}
 	}
 
-	
-
 	onMount(async () => {
 		try {
 			// Slug is already set by the reactive statement above
@@ -45,7 +43,7 @@
 
 			// Fetch post from backend
 			post = await postHelpers.getById(postId);
-			
+
 			// Fetch related posts (exclude current post, limit 6)
 			if (post) {
 				try {
@@ -65,12 +63,13 @@
 		} catch (err: any) {
 			console.error('Failed to fetch post:', err);
 			error = 'Gagal memuat postingan. Silakan coba lagi.';
-			
+
 			// Fallback to sample data if API fails
 			post = {
 				_id: 'sample',
 				title: 'Membangun Aplikasi Web Modern dengan React Hooks dan State Management',
-				excerpt: 'Pelajari cara membangun aplikasi web yang interaktif dan responsif menggunakan React Hooks terbaru.',
+				excerpt:
+					'Pelajari cara membangun aplikasi web yang interaktif dan responsif menggunakan React Hooks terbaru.',
 				content: `
 					<p>React Hooks telah mengubah cara kita menulis komponen React. Dengan Hooks, kita bisa menggunakan state dan fitur React lainnya tanpa harus menulis class component.</p>
 					
@@ -116,18 +115,16 @@
 				updated_on: Math.floor(Date.now() / 1000),
 				views: 1200,
 				comments: 0,
-				tags: [
-					{ name: 'JavaScript' },
-					{ name: 'React' },
-					{ name: 'Hooks' }
-				],
+				tags: [{ name: 'JavaScript' }, { name: 'React' }, { name: 'Hooks' }],
 				app: {},
 				draft: false,
 				video: '',
 				lang: 'id',
 				image: {
-					original: 'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE=',
-					small: 'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE=',
+					original:
+						'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE=',
+					small:
+						'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE=',
 					600: 'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampul-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE='
 				},
 				nospace_title: ''
@@ -140,10 +137,11 @@
 
 	let shareUrl = '';
 	let formattedDate = '';
-	
+
 	$: {
 		if (post) {
-			shareUrl = typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '';
+			shareUrl =
+				typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '';
 			formattedDate = postHelpers.formatDate(post.created_on);
 		}
 	}
@@ -160,16 +158,28 @@
 	<meta name="description" content={post ? postHelpers.getExcerpt(post.content) : 'Loading...'} />
 	<meta name="keywords" content={post ? post.tags.map((tag) => tag.name).join(', ') : ''} />
 	<meta name="author" content={post ? post.author.fullname : ''} />
-	<meta property="article:published_time" content={post ? new Date(post.created_on * 1000).toISOString() : ''} />
-	<meta property="article:read_time" content={post ? postHelpers.getReadingTime(post.content) : ''} />
+	<meta
+		property="article:published_time"
+		content={post ? new Date(post.created_on * 1000).toISOString() : ''}
+	/>
+	<meta
+		property="article:read_time"
+		content={post ? postHelpers.getReadingTime(post.content) : ''}
+	/>
 	<meta property="og:title" content={post ? post.title : 'Loading...'} />
-	<meta property="og:description" content={post ? postHelpers.getExcerpt(post.content) : 'Loading...'} />
+	<meta
+		property="og:description"
+		content={post ? postHelpers.getExcerpt(post.content) : 'Loading...'}
+	/>
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={shareUrl} />
 	<meta property="og:site_name" content="MauCoding" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={post ? post.title : 'Loading...'} />
-	<meta name="twitter:description" content={post ? postHelpers.getExcerpt(post.content) : 'Loading...'} />
+	<meta
+		name="twitter:description"
+		content={post ? postHelpers.getExcerpt(post.content) : 'Loading...'}
+	/>
 	<meta name="twitter:creator" content={post ? post.author.fullname : ''} />
 	<link rel="canonical" href={shareUrl} />
 
@@ -223,23 +233,25 @@
 
 		<!-- Article -->
 		<article class="py-12">
-			<header class="text-center mb-8 max-w-2xl mx-auto">
+			<div class="max-w-4xl mx-auto">
 				<!-- Thumbnail -->
 				{#if post.image?.original}
-					<img 
+					<img
 						src={post.image.original}
 						alt={post.title}
 						class="w-full object-cover rounded-2xl mb-8"
 					/>
 				{/if}
+			</div>
 
+			<header class="text-center mb-8 max-w-2xl mx-auto">
 				<!-- Title -->
 				<h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
 					{post.title}
 				</h1>
 
 				<!-- Meta Info -->
-				<MetaInfo 
+				<MetaInfo
 					readTime={postHelpers.getReadingTime(post.content)}
 					views={`${post.views} views`}
 					date={formattedDate}
@@ -268,18 +280,33 @@
 					.replace(/<h4>/g, '<h4 class="text-xl font-semibold mt-8 mb-3 text-gray-900">')
 					.replace(/<\/h4>/g, '</h4>')
 					.replace(/<p>/g, '<p class="my-6 text-base leading-relaxed">')
-					.replace(/<pre>/g, '<pre class="bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto my-8 text-sm">')
+					.replace(
+						/<pre>/g,
+						'<pre class="bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto my-8 text-sm">'
+					)
 					.replace(/<\/pre>/g, '</pre>')
-					.replace(/<code>/g, '<code class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm font-mono">')
+					.replace(
+						/<code>/g,
+						'<code class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm font-mono">'
+					)
 					.replace(/<\/code>/g, '</code>')
 					.replace(/<ul>/g, '<ul class="list-disc list-inside my-6 space-y-3">')
 					.replace(/<ol>/g, '<ol class="list-decimal list-inside my-6 space-y-3">')
 					.replace(/<li>/g, '<li class="ml-6 text-base leading-relaxed">')
-					.replace(/<blockquote>/g, '<blockquote class="border-l-4 border-indigo-500 pl-6 my-8 italic text-gray-600">')
+					.replace(
+						/<blockquote>/g,
+						'<blockquote class="border-l-4 border-indigo-500 pl-6 my-8 italic text-gray-600">'
+					)
 					.replace(/<\/blockquote>/g, '</blockquote>')
-					.replace(/<img/g, '<img class="mx-auto block max-w-full h-auto my-8 rounded-lg shadow-md"')
+					.replace(
+						/<img/g,
+						'<img class="mx-auto block max-w-full h-auto my-8 rounded-lg shadow-md"'
+					)
 					.replace(/<figure>/g, '<figure class="my-8">')
-					.replace(/<figcaption>/g, '<figcaption class="text-center text-sm text-gray-600 mt-3 italic">')}
+					.replace(
+						/<figcaption>/g,
+						'<figcaption class="text-center text-sm text-gray-600 mt-3 italic">'
+					)}
 			</div>
 
 			<!-- Author Bio -->
@@ -292,7 +319,10 @@
 					/>
 					<div>
 						<h3 class="text-lg font-semibold text-gray-900">
-							<a href={`/author/${post.author.username}`} class="hover:text-indigo-600 transition-colors">
+							<a
+								href={`/author/${post.author.username}`}
+								class="hover:text-indigo-600 transition-colors"
+							>
 								{post.author.fullname}
 							</a>
 						</h3>
@@ -334,8 +364,8 @@
 						>
 							<div class="h-48 bg-gradient-to-br from-gray-200 to-gray-400">
 								{#if relatedPost.image?.small}
-									<img 
-										src={relatedPost.image.small} 
+									<img
+										src={relatedPost.image.small}
 										alt={relatedPost.title}
 										class="w-full h-full object-cover"
 									/>

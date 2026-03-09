@@ -5,17 +5,14 @@ export interface Video {
 	_id: string;
 	title: string;
 	description: string;
-	thumbnails: {
-		original: string;
-		small: string;
-	};
-	duration: string;
+	thumbnails: string;
+	tags: string[];
+	duration?: string;
 	views: number;
 	createdAt: string;
 	iframeUrl: string;
 	published: string;
-	tags: string[];
-	author: {
+	author?: {
 		username: string;
 		fullname: string;
 		avatar: {
@@ -40,6 +37,7 @@ export interface VideosQuery {
 	search?: string;
 	tag?: string;
 	username?: string;
+	notid?: string;
 }
 
 // Videos API client
@@ -52,6 +50,8 @@ export const videosApi = {
 		if (query.limit !== undefined) params.append('limit', query.limit.toString());
 		if (query.search !== undefined) params.append('search', query.search);
 		if (query.tag !== undefined) params.append('tag', query.tag);
+		if (query.username !== undefined) params.append('username', query.username);
+		if (query.notid) params.append('notid', query.notid);
 		
 		const queryString = params.toString();
 		const endpoint = queryString ? `/videos?${queryString}` : '/videos';
@@ -61,7 +61,7 @@ export const videosApi = {
 
 	// Get video by ID
 	getById: async (id: string): Promise<Video> => {
-		return await apiClient.get(`/videos/${id}`) as unknown as Video;
+		return await apiClient.get(`/video/${id}`) as unknown as Video;
 	},
 
 	// Get videos by tag

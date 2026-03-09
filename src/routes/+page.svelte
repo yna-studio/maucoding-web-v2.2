@@ -38,9 +38,6 @@
 			
 			posts = postsResponse?.result;
 			videos = videosResponse;
-			
-			console.log("posts", posts);
-			console.log("videos", videos);
 		} catch (err: any) {
 			console.error('Failed to fetch content:', err);
 			error = 'Gagal memuat konten. Silakan coba lagi.';
@@ -184,7 +181,7 @@
 						id={video._id}
 						title={video.title}
 						description={video.description}
-						thumbnail={videoHelpers.getFeaturedThumbnail(video)}
+						thumbnail={video.thumbnails}
 						author={videoHelpers.getAuthorName(video)}
 						authorUrl={videoHelpers.getAuthorUrl(video)}
 						authorAvatar={videoHelpers.getAuthorAvatar(video)}
