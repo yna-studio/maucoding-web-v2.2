@@ -182,7 +182,7 @@
 						frameborder="0"
 						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
 						allowfullscreen
-						class="w-full h-128 md:h-96 rounded-2xl"
+						class="w-full h-256 md:h-96 rounded-2xl"
 					></iframe>
 				</div>
 
@@ -192,7 +192,7 @@
 				</h1>
 
 				<!-- Meta Info -->
-				<MetaInfo readTime={video.duration} views={`${video.views} views`} date={formattedDate} />
+				<MetaInfo readTime={video.duration} views={`${video.views}`} date={formattedDate} />
 
 				<!-- Tags -->
 				<div class="flex flex-wrap gap-2 justify-center">

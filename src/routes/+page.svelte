@@ -5,25 +5,25 @@
 	import VideoCard from '$lib/components/VideoCard.svelte';
 	import { postsApi, postHelpers, type Post } from '$lib/api/posts';
 	import { getVideos, videoHelpers, type Video } from '$lib/api/getVideos';
-	
+
 	let posts: Post[] = [];
 	let videos: Video[] = [];
 	let loading = true;
 	let error: string | null = null;
-	
+
 	// Popular topics data
 	// TODO: get data from BE
 	const popularTopics = [
-		{ name: "react", count: 15 },
-		{ name: "vue", count: 12 },
-		{ name: "typescript", count: 8 },
-		{ name: "svelte", count: 10 },
-		{ name: "automation", count: 6 },
-		{ name: "puppetter", count: 4 },
-		{ name: "golang", count: 7 },
-		{ name: "unit testing", count: 9 }
+		{ name: 'react', count: 15 },
+		{ name: 'vue', count: 12 },
+		{ name: 'typescript', count: 8 },
+		{ name: 'svelte', count: 10 },
+		{ name: 'automation', count: 6 },
+		{ name: 'puppetter', count: 4 },
+		{ name: 'golang', count: 7 },
+		{ name: 'unit testing', count: 9 }
 	];
-	
+
 	onMount(async () => {
 		try {
 			// Fetch posts and videos in parallel
@@ -35,7 +35,7 @@
 				}),
 				getVideos.getLatest(9)
 			]);
-			
+
 			posts = postsResponse?.result;
 			videos = videosResponse;
 		} catch (err: any) {
@@ -47,8 +47,8 @@
 	});
 </script>
 
-<section class="max-w-7xl mx-auto px-16 py-8 flex justify-center">
-<img src="/images/MAUCODING-wide-large.svg" alt="MauCoding Large" />
+<section class="max-w-7xl mx-auto px-4 md:px-16 py-8 flex justify-center">
+	<img src="/images/MAUCODING-wide-large.svg" alt="MauCoding Large" />
 </section>
 
 <!-- Popular Topics Section -->
@@ -57,10 +57,13 @@
 		<div class="text-center mb-12">
 			<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Topik Populer</h2>
 		</div>
-		
+
 		<div class="flex flex-wrap justify-center gap-3">
 			{#each popularTopics as topic}
-				<a href="/posts?tag={topic.name}" class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors">
+				<a
+					href="/posts?tag={topic.name}"
+					class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors"
+				>
 					<span class="text-gray-800 font-medium">{topic.name}</span>
 					<span class="ml-2 text-gray-500 text-sm">({topic.count})</span>
 				</a>
@@ -126,7 +129,7 @@
 			</div>
 		{/if}
 	</div>
-	
+
 	<!-- View All Posts Button -->
 	<div class="text-center mt-12">
 		<button
@@ -147,7 +150,7 @@
 				Tutorial video terbaru dari komunitas MauCoding
 			</p>
 		</div>
-		
+
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 			{#if loading}
 				<!-- Loading skeleton for videos -->
@@ -194,7 +197,7 @@
 				{/each}
 			{/if}
 		</div>
-		
+
 		<!-- View All Videos Button -->
 		<div class="text-center mt-12">
 			<button

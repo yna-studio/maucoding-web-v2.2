@@ -3,7 +3,11 @@
 	// let lastScrollY = 0;
 	let headerVisible = true; // Show by default
 	let isSticky = false;
+	let mobileMenuOpen = false;
 
+	function toggleMobileMenu() {
+		mobileMenuOpen = !mobileMenuOpen;
+	}
 </script>
 
 <header 
@@ -53,7 +57,8 @@
 					type="button"
 					class="text-gray-700 hover:text-indigo-600 p-2"
 					aria-controls="mobile-menu"
-					aria-expanded="false"
+					aria-expanded={mobileMenuOpen}
+					on:click={toggleMobileMenu}
 				>
 					<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -63,17 +68,19 @@
 		</div>
 
 		<!-- Mobile menu -->
-		<div id="mobile-menu" class="md:hidden hidden">
+		<div id="mobile-menu" class="md:hidden" class:hidden={!mobileMenuOpen}>
 			<div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
 				<a
 					href="/posts"
 					class="text-gray-700 hover:text-indigo-600 block px-3 py-2 text-base font-medium transition-colors"
+					on:click={() => mobileMenuOpen = false}
 				>
 					Posts
 				</a>
 				<a
 					href="/videos"
 					class="text-gray-700 hover:text-indigo-600 block px-3 py-2 text-base font-medium transition-colors"
+					on:click={() => mobileMenuOpen = false}
 				>
 					Videos
 				</a>

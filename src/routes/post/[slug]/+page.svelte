@@ -215,7 +215,7 @@
 	</script>
 </svelte:head>
 
-<div class="min-h-screen bg-white flex flex-col items-center">
+<div class="min-h-screen bg-white flex flex-col items-center p-4 md:p-4">
 	{#if loading}
 		<div class="py-12">
 			<Spinner size="xl" />
@@ -232,7 +232,7 @@
 		<Breadcrumb items={breadcrumbItems} />
 
 		<!-- Article -->
-		<article class="py-12">
+		<article class="py-12 break-words overflow-x-hidden max-w-full">
 			<div class="max-w-4xl mx-auto">
 				<!-- Thumbnail -->
 				{#if post.image?.original}
@@ -271,7 +271,7 @@
 			</header>
 
 			<!-- Article Content -->
-			<div class="max-w-2xl mx-auto text-gray-700 leading-relaxed">
+			<div class="max-w-2xl mx-auto text-gray-700 leading-relaxed overflow-x-hidden">
 				{@html post.content
 					.replace(/<h2>/g, '<h2 class="text-3xl font-bold mt-12 mb-6 text-gray-900">')
 					.replace(/<\/h2>/g, '</h2>')
@@ -300,7 +300,7 @@
 					.replace(/<\/blockquote>/g, '</blockquote>')
 					.replace(
 						/<img/g,
-						'<img class="mx-auto block max-w-full h-auto my-8 rounded-lg shadow-md"'
+						'<img class="mx-auto block max-w-full h-auto my-8 rounded-lg shadow-md overflow-hidden"'
 					)
 					.replace(/<figure>/g, '<figure class="my-8">')
 					.replace(
