@@ -49,7 +49,6 @@ function createAxiosInstance(serviceKey: ServiceKey) {
 		baseURL: config.baseURL,
 		timeout: config.timeout,
 		headers: {
-			'Content-Type': 'application/json',
 			'User-Agent': 'MauCoding-Web/2.2.0',
 		},
 		// Enable CORS for cross-origin requests

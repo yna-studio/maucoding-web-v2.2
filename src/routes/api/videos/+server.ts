@@ -27,7 +27,6 @@ export const GET: RequestHandler = async ({ url }) => {
 		const response = await axios.get(fullUrl, {
 			timeout: 30000,
 			headers: {
-				'Content-Type': 'application/json',
 				'User-Agent': 'MauCoding-Web/2.2.0',
 			}
 		});

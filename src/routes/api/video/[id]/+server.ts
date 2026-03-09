@@ -20,15 +20,11 @@ export const GET: RequestHandler = async ({ params }) => {
 		console.log(`Fetching video detail from: ${backendUrl}`);
 
 		const response = await axios.get(backendUrl, {
-			timeout: 30000,
-			headers: {
-				'Content-Type': 'application/json'
-			}
+			timeout: 30000
 		});
 
 		return json(response.data, {
 			headers: {
-				'Content-Type': 'application/json',
 				'Access-Control-Allow-Origin': '*',
 				'Access-Control-Allow-Methods': 'GET, OPTIONS',
 				'Access-Control-Allow-Headers': 'Content-Type'
