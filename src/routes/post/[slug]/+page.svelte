@@ -271,7 +271,7 @@
 			</header>
 
 			<!-- Article Content -->
-			<div class="max-w-2xl mx-auto text-gray-700 leading-relaxed overflow-x-hidden">
+			<div class="max-w-2xl mx-auto prose prose-lg text-gray-700 leading-relaxed overflow-x-hidden">
 				{@html post.content
 					.replace(/<h2>/g, '<h2 class="text-3xl font-bold mt-12 mb-6 text-gray-900">')
 					.replace(/<\/h2>/g, '</h2>')
@@ -291,8 +291,8 @@
 					)
 					.replace(/<\/code>/g, '</code>')
 					.replace(/<ul>/g, '<ul class="list-disc list-inside my-6 space-y-3">')
-					.replace(/<ol>/g, '<ol class="list-decimal list-inside my-6 space-y-3">')
-					.replace(/<li>/g, '<li class="ml-6 text-base leading-relaxed">')
+					.replace(/<ol>/g, '<ol class="list-decimal list-outside my-6 ml-6 space-y-4">')
+					.replace(/<li>/g, '<li class="text-base leading-relaxed pl-1">')
 					.replace(
 						/<blockquote>/g,
 						'<blockquote class="border-l-4 border-indigo-500 pl-6 my-8 italic text-gray-600">'
