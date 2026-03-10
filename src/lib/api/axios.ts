@@ -69,6 +69,12 @@ export const postsApi = {
 	delete: (id: string) => apiClient.delete(`/posts/${id}`),
 };
 
+export const tagsApi = {
+	getAll: () => apiClient.get('/tags'), // Routes to: http://103.161.185.25:20223/tags
+	getPopular: (limit: number = 10) => apiClient.get(`/tags?limit=${limit}`),
+	getBySlug: (slug: string) => apiClient.get(`/tags/${slug}`),
+};
+
 export const videosApi = {
 	getAll: () => apiClient.get('/videos'), // Routes to: http://103.161.185.25:20223/videos
 	getById: (id: string) => apiClient.get(`/videos/${id}`),

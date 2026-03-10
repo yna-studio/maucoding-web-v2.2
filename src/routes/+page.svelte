@@ -5,44 +5,60 @@
 	import VideoCard from '$lib/components/VideoCard.svelte';
 	import { postsApi, postHelpers, type Post } from '$lib/api/posts';
 	import { getVideos, videoHelpers, type Video } from '$lib/api/getVideos';
+	import { tagsApi, type Tag } from '$lib/api/tags';
 
 	let posts: Post[] = [];
 	let videos: Video[] = [];
-	let loading = true;
-	let error: string | null = null;
-
-	// Popular topics data
-	// TODO: get data from BE
-	const popularTopics = [
-		{ name: 'react', count: 15 },
-		{ name: 'vue', count: 12 },
-		{ name: 'typescript', count: 8 },
-		{ name: 'svelte', count: 10 },
-		{ name: 'automation', count: 6 },
-		{ name: 'puppetter', count: 4 },
-		{ name: 'golang', count: 7 },
-		{ name: 'unit testing', count: 9 }
-	];
+	let tags: Tag[] = [];
+	let postsLoading = true;
+	let videosLoading = true;
+	let tagsLoading = true;
+	let postsError: string | null = null;
+	let videosError: string | null = null;
+	let tagsError: string | null = null;
 
 	onMount(async () => {
 		try {
-			// Fetch posts and videos in parallel
-			const [postsResponse, videosResponse] = await Promise.all([
+			// Fetch posts, videos, and tags separately to handle individual errors
+			const [postsResponse, videosResponse, tagsResponse] = await Promise.allSettled([
 				postsApi.getAll({
 					page: 0,
-					limit: 9,
+					limit: 20,
 					draft: false
 				}),
-				getVideos.getLatest(9)
+				getVideos.getLatest(9),
+				tagsApi.getPopular(8) // Get 8 popular tags
 			]);
 
-			posts = postsResponse?.result;
-			videos = videosResponse;
+			// Handle posts response
+			if (postsResponse.status === 'fulfilled') {
+				posts = postsResponse.value?.result;
+			} else {
+				console.error('Failed to fetch posts:', postsResponse.reason);
+				postsError = 'Gagal memuat postingan. Silakan coba lagi.';
+			}
+
+			// Handle videos response
+			if (videosResponse.status === 'fulfilled') {
+				videos = videosResponse.value;
+			} else {
+				console.error('Failed to fetch videos:', videosResponse.reason);
+				videosError = 'Gagal memuat video. Silakan coba lagi.';
+			}
+
+			// Handle tags response
+			if (tagsResponse.status === 'fulfilled') {
+				tags = tagsResponse.value?.result || [];
+			} else {
+				console.error('Failed to fetch tags:', tagsResponse.reason);
+				tagsError = 'Gagal memuat topik. Silakan coba lagi.';
+			}
 		} catch (err: any) {
-			console.error('Failed to fetch content:', err);
-			error = 'Gagal memuat konten. Silakan coba lagi.';
+			console.error('Unexpected error:', err);
 		} finally {
-			loading = false;
+			postsLoading = false;
+			videosLoading = false;
+			tagsLoading = false;
 		}
 	});
 </script>
@@ -59,15 +75,29 @@
 		</div>
 
 		<div class="flex flex-wrap justify-center gap-3">
-			{#each popularTopics as topic}
-				<a
-					href="/posts?tag={topic.name}"
-					class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors"
-				>
-					<span class="text-gray-800 font-medium">{topic.name}</span>
-					<span class="ml-2 text-gray-500 text-sm">({topic.count})</span>
-				</a>
-			{/each}
+			{#if tagsLoading}
+				<!-- Skeleton loading for tags -->
+				{#each Array(8) as _}
+					<div class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 animate-pulse">
+						<div class="h-4 bg-gray-300 rounded w-16 mr-2"></div>
+						<div class="h-3 bg-gray-300 rounded w-8"></div>
+					</div>
+				{/each}
+			{:else if tagsError}
+				<div class="text-center py-8">
+					<p class="text-red-600">{tagsError}</p>
+				</div>
+			{:else}
+				{#each tags as tag}
+					<a
+						href="/posts?tag={tag.tag}"
+						class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors"
+					>
+						<span class="text-gray-800 font-medium">{tag.tag}</span>
+						<span class="ml-2 text-gray-500 text-sm">({tag.total || 0})</span>
+					</a>
+				{/each}
+			{/if}
 		</div>
 	</div>
 </section>
@@ -83,7 +113,7 @@
 		</div>
 
 		<!-- Loading State -->
-		{#if loading}
+		{#if postsLoading}
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 				{#each Array(3) as _}
 					<div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
@@ -100,9 +130,9 @@
 					</div>
 				{/each}
 			</div>
-		{:else if error}
+		{:else if postsError}
 			<div class="text-center py-16">
-				<p class="text-red-600 text-lg">{error}</p>
+				<p class="text-red-600 text-lg">{postsError}</p>
 			</div>
 		{:else if posts.length === 0}
 			<div class="text-center py-16">
@@ -152,7 +182,7 @@
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-			{#if loading}
+			{#if videosLoading}
 				<!-- Loading skeleton for videos -->
 				{#each Array(3) as _}
 					<div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
@@ -167,10 +197,10 @@
 						</div>
 					</div>
 				{/each}
-			{:else if error}
+			{:else if videosError}
 				<!-- Error state for videos -->
 				<div class="col-span-full text-center py-8">
-					<p class="text-red-600">{error}</p>
+					<p class="text-red-600">{videosError}</p>
 				</div>
 			{:else if videos.length === 0}
 				<!-- No videos state -->
