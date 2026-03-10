@@ -23,11 +23,11 @@
 			const [postsResponse, videosResponse, tagsResponse] = await Promise.allSettled([
 				postsApi.getAll({
 					page: 0,
-					limit: 20,
+					limit: 12,
 					draft: false
 				}),
 				getVideos.getLatest(9),
-				tagsApi.getPopular(8) // Get 8 popular tags
+				tagsApi.getPopular(20) // Get 8 popular tags
 			]);
 
 			// Handle posts response
