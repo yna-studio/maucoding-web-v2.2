@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
+	import { postHelpers } from '$lib/api/posts';
 	
 	export let title: string;
 	export let excerpt: string;
@@ -9,10 +10,11 @@
 	export let authorAvatar: string;
 	export let date: string;
 	export let readTime: string;
-	export let views: string;
+	export let views: string | number;
 	export let tags: string[];
 	export let postUrl: string;
 	export let id: string;
+	export let createdOn: number | undefined = undefined; // Optional timestamp for relative time
 	
 	// Function to convert title to kebab case and append ID
 	function generatePostUrl(title: string, id: string): string {
@@ -25,6 +27,16 @@
 		
 		return `/post/${kebabTitle}-${id}`;
 	}
+	
+	// Format views to compact format
+	$: formattedViews = typeof views === 'number' 
+		? `${postHelpers.formatCompactNumber(views)} views`
+		: views;
+	
+	// Use relative time if timestamp is available, otherwise use provided date
+	$: displayDate = createdOn 
+		? postHelpers.formatRelativeTime(createdOn)
+		: date;
 	
 	$: postPageUrl = generatePostUrl(title, id);
 </script>
@@ -65,31 +77,32 @@
 		</p>
 		
 		<!-- Author and Meta Info -->
-		<div class="space-y-2 text-sm text-gray-500">
-			<!-- Meta Row -->
-			<div class="flex items-center space-x-2 text-xs">
-				<span>{date}</span>
-				<span>•</span>
-				<span>{readTime}</span>
-				<span>•</span>
-				<span>{views}</span>
+		<div class="space-y-3">
+			<!-- Author Row -->
+			<div class="flex items-center space-x-3">
+				<img 
+					src={authorAvatar} 
+					alt={author}
+					class="w-8 h-8 rounded-full object-cover flex-shrink-0"
+				/>
+				<button
+					type="button"
+					on:click={() => goto(authorUrl)}
+					class="hover:text-indigo-600 transition-colors whitespace-nowrap text-left text-sm font-medium text-gray-900"
+				>
+					{author}
+				</button>
 			</div>
-		</div>
-
-		<!-- Author Row -->
-		<div class="flex text-sm items-center space-x-4 pt-3">
-			<img 
-				src={authorAvatar} 
-				alt={author}
-				class="w-8 h-8 rounded-full object-cover flex-shrink-0"
-			/>
-			<button
-				type="button"
-				on:click={() => goto(authorUrl)}
-				class="hover:text-indigo-600 transition-colors whitespace-nowrap text-left"
-			>
-				{author}
-			</button>
+			
+			<!-- Meta Row -->
+			<div class="flex items-center justify-between text-xs text-gray-500">
+				<div class="flex items-center space-x-2">
+					<span>{displayDate}</span>
+					<span>•</span>
+					<span>{readTime}</span>
+				</div>
+				<span class="flex-shrink-0">{formattedViews}</span>
+			</div>
 		</div>
 	</div>
 </div>

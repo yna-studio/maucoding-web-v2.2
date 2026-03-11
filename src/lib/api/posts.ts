@@ -138,6 +138,43 @@ export const postHelpers = {
 		});
 	},
 
+	// Format relative time (e.g., "2 days ago")
+	formatRelativeTime: (timestamp: number): string => {
+		const now = Date.now();
+		const postTime = timestamp * 1000;
+		const diffMs = now - postTime;
+		const diffSeconds = Math.floor(diffMs / 1000);
+		const diffMinutes = Math.floor(diffSeconds / 60);
+		const diffHours = Math.floor(diffMinutes / 60);
+		const diffDays = Math.floor(diffHours / 24);
+		const diffWeeks = Math.floor(diffDays / 7);
+		const diffMonths = Math.floor(diffDays / 30);
+		const diffYears = Math.floor(diffDays / 365);
+
+		if (diffSeconds < 60) return 'just now';
+		if (diffMinutes < 60) return `${diffMinutes} minute${diffMinutes > 1 ? 's' : ''} ago`;
+		if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+		if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+		if (diffWeeks < 4) return `${diffWeeks} week${diffWeeks > 1 ? 's' : ''} ago`;
+		if (diffMonths < 12) return `${diffMonths} month${diffMonths > 1 ? 's' : ''} ago`;
+		return `${diffYears} year${diffYears > 1 ? 's' : ''} ago`;
+	},
+
+	// Format compact numbers (e.g., 4000 -> 4k, 1500000 -> 1.5M)
+	formatCompactNumber: (num: number): string => {
+		if (num < 1000) return num.toString();
+		if (num < 1000000) {
+			const thousands = num / 1000;
+			return thousands >= 10 ? `${Math.floor(thousands)}k` : `${thousands.toFixed(1)}k`;
+		}
+		if (num < 1000000000) {
+			const millions = num / 1000000;
+			return millions >= 10 ? `${Math.floor(millions)}M` : `${millions.toFixed(1)}M`;
+		}
+		const billions = num / 1000000000;
+		return billions >= 10 ? `${Math.floor(billions)}B` : `${billions.toFixed(1)}B`;
+	},
+
 	// Get reading time from content
 	getReadingTime: (content: string): string => {
 		const wordsPerMinute = 200;

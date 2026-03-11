@@ -73,13 +73,13 @@
 
 <div class="min-h-screen">
 	<!-- Breadcrumb -->
-	<div class="max-w-7xl mx-auto flex justify-center px-4">
+	<div class="max-w-5xl mx-auto flex justify-center px-4">
 		<Breadcrumb items={breadcrumbItems} />
 	</div>
 
 	<!-- Page Header -->
 	<div class="shadow-sm">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+		<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 			<div class="text-center">
 				<h1 class="text-4xl font-bold text-gray-900 mb-4">{pageTitle}</h1>
 				<p class="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -91,7 +91,7 @@
 
 	<!-- Posts Grid -->
 	<section class="py-20 bg-white">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 			<!-- Loading State -->
 			{#if loading}
 				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -130,8 +130,9 @@
 							authorUrl={`/author/${post.author.username}`}
 							authorAvatar={post.author.avatar?.small || '/images/default-avatar.png'}
 							date={postHelpers.formatDate(post.created_on)}
+							createdOn={post.created_on}
 							readTime={postHelpers.getReadingTime(post.content)}
-							views={`${post.views} views`}
+							views={post.views}
 							tags={post.tags}
 							postUrl={postHelpers.getPostUrl(post)}
 						/>

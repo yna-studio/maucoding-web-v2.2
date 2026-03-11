@@ -63,13 +63,13 @@
 	});
 </script>
 
-<section class="max-w-7xl mx-auto px-4 md:px-16 py-8 flex justify-center">
+<section class="max-w-5xl mx-auto px-4 md:px-16 py-8 flex justify-center">
 	<img src="/images/MAUCODING-wide-large.svg" alt="MauCoding Large" />
 </section>
 
 <!-- Popular Topics Section -->
 <section class="py-16 bg-gray-50">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+	<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="text-center mb-12">
 			<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Topik Populer</h2>
 		</div>
@@ -104,7 +104,7 @@
 
 <!-- Latest Posts Section -->
 <section class="py-20 bg-white">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+	<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="text-center mb-16">
 			<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Postingan Terbaru</h2>
 			<p class="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -173,7 +173,7 @@
 
 <!-- Latest Videos Section -->
 <section class="py-20 bg-gray-50">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+	<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="text-center mb-16">
 			<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Video Terbaru</h2>
 			<p class="text-lg text-gray-600 max-w-2xl mx-auto">

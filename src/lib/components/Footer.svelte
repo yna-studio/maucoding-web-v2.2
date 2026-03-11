@@ -2,7 +2,7 @@
 </script>
 
 <footer class="bg-gray-900 text-white">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+	<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
 			<!-- Company Info -->
 			<div class="md:col-span-1 space-y-4">
