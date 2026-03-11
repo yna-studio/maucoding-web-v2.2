@@ -257,7 +257,7 @@
 					date={formattedDate}
 					postTitle={post.title}
 					postContent={post.content}
-					postTags={post.tags.map(tag => tag.name)}
+					postTags={post.tags.map(tag => tag)}
 					postUrl={shareUrl}
 				/>
 
