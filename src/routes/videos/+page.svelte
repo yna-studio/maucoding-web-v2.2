@@ -9,7 +9,7 @@
 	let videos: Video[] = [];
 	let loading = true;
 	let error: string | null = null;
-	let offset = 0;
+	let currentPage = 1;
 	let hasMore = true;
 	let loadingMore = false;
 	
@@ -18,12 +18,12 @@
 	let currentTag = urlParams.get('tag') || '';
 	
 	onMount(async () => {
-		await loadVideos(0);
+		await loadVideos(1);
 	});
 	
-	async function loadVideos(offsetValue: number) {
+	async function loadVideos(pageNumber: number) {
 		try {
-			if (offsetValue === 0) {
+			if (pageNumber === 1) {
 				loading = true;
 			} else {
 				loadingMore = true;
@@ -31,7 +31,7 @@
 			
 			const query: any = {
 				limit: 6,
-				page: offsetValue
+				page: pageNumber
 			};
 			
 			// Add tag filter if exists
@@ -41,7 +41,7 @@
 			
 			const response = await videosApi.getAll(query);
 			
-			if (offsetValue === 0) {
+			if (pageNumber === 1) {
 				videos = response.result;
 			} else {
 				// Append new videos to existing ones
@@ -49,8 +49,8 @@
 			}
 			
 			// Check if there are more videos to load
-			hasMore = response.result.length === 6;
-			offset = offsetValue;
+			hasMore = response.result.length >= 6;
+			currentPage = pageNumber;
 			
 		} catch (err: any) {
 			console.error('Failed to fetch videos:', err);
@@ -63,7 +63,7 @@
 	
 	async function loadMore() {
 		if (!hasMore || loadingMore) return;
-		await loadVideos(offset + 6);
+		await loadVideos(currentPage + 1);
 	}
 </script>
 

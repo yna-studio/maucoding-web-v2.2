@@ -37,7 +37,7 @@ export const tagsApi = {
 
 	// Get popular tags (with limit)
 	getPopular: async (limit: number = 10): Promise<TagsResponse> => {
-		return await tagsApi.getAll({ limit });
+		return await tagsApi.getAll({ page: 0 ,limit });
 	},
 
 	// Get tag by slug

@@ -7,7 +7,7 @@
 </script>
 
 <nav class="bg-white mb-2 mt-8">
-	<ol class="flex items-center space-x-2 text-sm overflow-hidden">
+	<ol class="flex items-center space-x-2 text-sm overflow-hidden pl-0">
 		{#each items as item, index}
 			<li class="flex items-center min-w-0 flex-shrink-0">
 				{#if item.href && !item.active}

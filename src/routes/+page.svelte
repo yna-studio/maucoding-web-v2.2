@@ -22,8 +22,8 @@
 			// Fetch posts, videos, and tags separately to handle individual errors
 			const [postsResponse, videosResponse, tagsResponse] = await Promise.allSettled([
 				postsApi.getAll({
-					page: 0,
-					limit: 12,
+					page: 1,
+					limit: 9,
 					draft: false
 				}),
 				getVideos.getLatest(9),

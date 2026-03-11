@@ -253,7 +253,7 @@
 				<!-- Meta Info -->
 				<MetaInfo
 					readTime={postHelpers.getReadingTime(post.content)}
-					views={`${post.views} views`}
+					views={post.views}
 					date={formattedDate}
 				/>
 
