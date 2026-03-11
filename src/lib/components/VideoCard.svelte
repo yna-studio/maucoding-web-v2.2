@@ -64,9 +64,10 @@
 		</p>
 
 		<!-- Video Meta Info -->
-		<div class="flex items-center justify-between text-sm text-gray-500 mb-2">
-			<span>{views}</span>
+		<div class="text-xs text-gray-500 mb-2">
 			<span>{createdAt}</span>
+			<span>•</span>
+			<span>{views}</span>
 		</div>
 
 		<!-- Author Info -->
