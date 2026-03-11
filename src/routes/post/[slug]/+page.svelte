@@ -183,34 +183,35 @@
 	<link rel="canonical" href={shareUrl} />
 
 	<!-- Structured Data for SEO -->
+	<!-- prettier-ignore -->
 	<script type="application/ld+json">
-		{JSON.stringify({
-			"@context": "https://schema.org",
-			"@type": "Article",
-			"headline": post ? post.title : 'Loading...',
-			"description": post ? postHelpers.getExcerpt(post.content) : 'Loading...',
-			"author": {
-				"@type": "Person",
-				"name": post ? post.author.fullname : '',
-				"url": `https://maucoding.com${post ? post.author.url : ''}`
-			},
-			"datePublished": post ? `${new Date(post.created_on * 1000).toISOString()}` : '',
-			"dateModified": post ? `${new Date(post.created_on * 1000).toISOString()}` : '',
-			"image": post ? `https://maucoding.com/images/posts/${slug}.jpg` : '',
-			"url": post ? `https://maucoding.com/posts/${slug}` : '',
-			"publisher": {
-				"@type": "Organization",
-				"name": "MauCoding",
-				"logo": {
-					"@type": "ImageObject",
-					"url": "https://maucoding.com/images/logo.png"
-				}
-			},
-			"mainEntityOfPage": {
-				"@type": "WebPage",
-				"@id": post ? `https://maucoding.com/posts/${slug}` : ''
-			}
-		})}
+{JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "Article",
+	"headline": post ? post.title : 'Loading...',
+	"description": post ? postHelpers.getExcerpt(post.content) : 'Loading...',
+	"author": {
+		"@type": "Person",
+		"name": post ? post.author.fullname : '',
+		"url": `https://maucoding.com${post ? post.author.url : ''}`
+	},
+	"datePublished": post ? `${new Date(post.created_on * 1000).toISOString()}` : '',
+	"dateModified": post ? `${new Date(post.created_on * 1000).toISOString()}` : '',
+	"image": post ? `https://maucoding.com/images/posts/${slug}.jpg` : '',
+	"url": post ? `https://maucoding.com/posts/${slug}` : '',
+	"publisher": {
+		"@type": "Organization",
+		"name": "MauCoding",
+		"logo": {
+			"@type": "ImageObject",
+			"url": "https://maucoding.com/images/logo.png"
+		}
+	},
+	"mainEntityOfPage": {
+		"@type": "WebPage",
+		"@id": post ? `https://maucoding.com/posts/${slug}` : ''
+	}
+})}
 	</script>
 </svelte:head>
 
@@ -252,11 +253,11 @@
 				<!-- Meta Info -->
 				<MetaInfo
 					readTime={postHelpers.getReadingTime(post.content)}
-					views={post.views}
+					views={`${post.views} views`}
 					date={formattedDate}
 					postTitle={post.title}
 					postContent={post.content}
-					postTags={post.tags}
+					postTags={post.tags.map(tag => tag.name)}
 					postUrl={shareUrl}
 				/>
 

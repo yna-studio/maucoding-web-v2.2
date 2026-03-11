@@ -27,41 +27,51 @@
 
 	function generatePageTitle(f: typeof filters) {
 		const activeFilters = Object.entries(f).filter(([_, value]) => value);
-		
+
 		if (activeFilters.length === 0) {
 			return 'Posts';
 		}
-		
+
 		const filterDescriptions = activeFilters.map(([key, value]) => {
 			switch (key) {
-				case 'tag': return `tag "${value}"`;
-				case 'category': return `kategori "${value}"`;
-				case 'author': return `penulis "${value}"`;
-				case 'search': return `pencarian "${value}"`;
-				default: return `${key} "${value}"`;
+				case 'tag':
+					return `tag "${value}"`;
+				case 'category':
+					return `kategori "${value}"`;
+				case 'author':
+					return `penulis "${value}"`;
+				case 'search':
+					return `pencarian "${value}"`;
+				default:
+					return `${key} "${value}"`;
 			}
 		});
-		
+
 		return `Posts dengan ${filterDescriptions.join(' dan ')}`;
 	}
 
 	function generatePageDescription(f: typeof filters) {
 		const activeFilters = Object.entries(f).filter(([_, value]) => value);
-		
+
 		if (activeFilters.length === 0) {
 			return 'Tutorial dan artikel terbaru dari komunitas MauCoding';
 		}
-		
+
 		const filterDescriptions = activeFilters.map(([key, value]) => {
 			switch (key) {
-				case 'tag': return `tag ${value}`;
-				case 'category': return `kategori ${value}`;
-				case 'author': return `penulis ${value}`;
-				case 'search': return `kata kunci "${value}"`;
-				default: return `${key} ${value}`;
+				case 'tag':
+					return `tag ${value}`;
+				case 'category':
+					return `kategori ${value}`;
+				case 'author':
+					return `penulis ${value}`;
+				case 'search':
+					return `kata kunci "${value}"`;
+				default:
+					return `${key} ${value}`;
 			}
 		});
-		
+
 		return `Tutorial dan artikel dengan ${filterDescriptions.join(' dan ')} dari komunitas MauCoding`;
 	}
 
@@ -71,14 +81,7 @@
 	];
 
 	// Build query object from active filters
-	$: query = Object.fromEntries(
-		Object.entries(filters).filter(([_, value]) => value)
-	);
+	$: query = Object.fromEntries(Object.entries(filters).filter(([_, value]) => value));
 </script>
 
-<PostListing
-	{pageTitle}
-	{pageDescription}
-	{breadcrumbItems}
-	{query}
-/>
+<PostListing {pageTitle} {pageDescription} {breadcrumbItems} {query} />

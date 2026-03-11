@@ -12,7 +12,6 @@
 	export let readTime: string;
 	export let views: string | number;
 	export let tags: string[];
-	export let postUrl: string;
 	export let id: string;
 	export let createdOn: number | undefined = undefined; // Optional timestamp for relative time
 

@@ -2,13 +2,8 @@
 	export let title: string;
 	export let description: string;
 	export let thumbnail: string;
-	export let duration: string;
 	export let views: string;
 	export let createdAt: string;
-	export let videoUrl: string;
-	export let author: string;
-	export let authorUrl: string;
-	export let authorAvatar: string;
 	export let id: string; // Add video ID prop
 
 	// Function to convert title to kebab case and append ID

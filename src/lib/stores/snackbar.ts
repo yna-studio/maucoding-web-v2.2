@@ -13,8 +13,8 @@ function createSnackbarStore() {
 	function show(message: string, type: SnackbarMessage['type'] = 'success', duration = 3000) {
 		const id = Date.now().toString();
 		const snackbar: SnackbarMessage = { id, message, type, duration };
-		
-		update(messages => [...messages, snackbar]);
+
+		update((messages) => [...messages, snackbar]);
 
 		// Auto remove after duration
 		if (duration > 0) {
@@ -27,7 +27,7 @@ function createSnackbarStore() {
 	}
 
 	function remove(id: string) {
-		update(messages => messages.filter(msg => msg.id !== id));
+		update((messages) => messages.filter((msg) => msg.id !== id));
 	}
 
 	function success(message: string, duration?: number) {

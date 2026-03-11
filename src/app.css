@@ -9,7 +9,8 @@
 }
 
 /* Restore default list styling for post content */
-article ol, article ul {
+article ol,
+article ul {
 	list-style: revert;
 	margin: revert;
 	padding: revert;

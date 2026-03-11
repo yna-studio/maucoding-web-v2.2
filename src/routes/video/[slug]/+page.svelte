@@ -221,17 +221,12 @@
 				<div class="flex items-center justify-center space-x-4 mt-2">
 					<img
 						src="/images/MauCoding v3 - favicon.png"
-						alt={"MauCoding Avatar"}
+						alt={'MauCoding Avatar'}
 						class="w-16 h-16 rounded-full object-cover"
 					/>
 					<div>
 						<h3 class="text-lg font-semibold text-gray-900">
-							<a
-								href="#"
-								class="hover:text-indigo-600 transition-colors"
-							>
-								MauCoding
-							</a>
+							<a href="#" class="hover:text-indigo-600 transition-colors"> MauCoding </a>
 						</h3>
 						<p class="text-gray-600">Content Creator & Educator</p>
 					</div>
@@ -271,17 +266,23 @@
 						>
 							<div class="h-48 bg-gray-200 relative group">
 								{#if relatedVideo.thumbnails}
-									<img 
-										src={relatedVideo.thumbnails} 
+									<img
+										src={relatedVideo.thumbnails}
 										alt={relatedVideo.title}
 										class="w-full h-full object-cover"
 									/>
 								{/if}
 								<!-- Play Button Overlay -->
-								<div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center">
-									<div class="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center transform scale-90 group-hover:scale-100 transition-transform duration-300">
+								<div
+									class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center"
+								>
+									<div
+										class="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center transform scale-90 group-hover:scale-100 transition-transform duration-300"
+									>
 										<svg class="w-6 h-6 text-gray-800 ml-1" fill="currentColor" viewBox="0 0 20 20">
-											<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+											<path
+												d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"
+											/>
 										</svg>
 									</div>
 								</div>

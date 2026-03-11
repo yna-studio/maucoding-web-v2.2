@@ -6,7 +6,7 @@ import { env } from '$env/dynamic/private';
 export const GET: RequestHandler = async ({ params }) => {
 	try {
 		const { id } = params as { id: string };
-		
+
 		if (!id) {
 			return error(400, 'Video ID is required');
 		}
@@ -30,14 +30,13 @@ export const GET: RequestHandler = async ({ params }) => {
 				'Access-Control-Allow-Headers': 'Content-Type'
 			}
 		});
-
 	} catch (err: any) {
 		console.error('Video detail gateway error:', err);
-		
+
 		if (err.response) {
 			return error(err.response.status, err.response.data?.message || 'Failed to fetch video');
 		}
-		
+
 		return error(500, 'Internal server error');
 	}
 };

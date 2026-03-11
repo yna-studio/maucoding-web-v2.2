@@ -18,10 +18,11 @@
 </script>
 
 <div class="{fullWidth ? 'w-full flex justify-center' : 'inline-block'} py-8">
-	<div 
-		class="{sizeClasses[size]} {borderSizeClasses[size]} border-purple-200 border-t-purple-600 rounded-full animate-spin"
+	<div
+		class="{sizeClasses[size]} {borderSizeClasses[
+			size
+		]} border-purple-200 border-t-purple-600 rounded-full animate-spin"
 		role="status"
 		aria-label="Loading..."
-	>
-	</div>
+	></div>
 </div>

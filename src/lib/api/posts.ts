@@ -56,37 +56,38 @@ export const postsApi = {
 	// Fetch posts with query parameters
 	getAll: async (query: PostsQuery = {}): Promise<PostsResponse> => {
 		const params = new URLSearchParams();
-		
+
 		// Add query parameters if they exist
 		if (query.page !== undefined) params.append('page', query.page.toString());
 		if (query.limit !== undefined) params.append('limit', query.limit.toString());
 		if (query.username) params.append('username', query.username);
 		if (query.featured !== undefined) params.append('featured', query.featured.toString());
 		if (query.notid) params.append('notid', query.notid);
-		if (query.lastupdatedon !== undefined) params.append('lastupdatedon', query.lastupdatedon.toString());
+		if (query.lastupdatedon !== undefined)
+			params.append('lastupdatedon', query.lastupdatedon.toString());
 		if (query.tag) params.append('tag', query.tag);
 		if (query.keyword) params.append('keyword', query.keyword);
 		if (query.draft !== undefined) params.append('draft', query.draft.toString());
-		
+
 		const queryString = params.toString();
 		const url = queryString ? `/posts?${queryString}` : '/posts';
-		
-		return await apiClient.get(url) as unknown as PostsResponse;
+
+		return (await apiClient.get(url)) as unknown as PostsResponse;
 	},
 
 	// Fetch single post by slug or ID
 	getById: async (id: string): Promise<Post> => {
-		return await apiClient.get(`/post/${id}`) as unknown as Post;
+		return (await apiClient.get(`/post/${id}`)) as unknown as Post;
 	},
 
 	// Create new post
 	create: async (data: Partial<Post>): Promise<Post> => {
-		return await apiClient.post('/posts', data) as unknown as Post;
+		return (await apiClient.post('/posts', data)) as unknown as Post;
 	},
 
 	// Update post
 	update: async (id: string, data: Partial<Post>): Promise<Post> => {
-		return await apiClient.put(`/posts/${id}`, data) as unknown as Post;
+		return (await apiClient.put(`/posts/${id}`, data)) as unknown as Post;
 	},
 
 	// Delete post
@@ -100,7 +101,10 @@ export const postsApi = {
 	},
 
 	// Get posts by author
-	getByAuthor: async (username: string, query: Omit<PostsQuery, 'username'> = {}): Promise<PostsResponse> => {
+	getByAuthor: async (
+		username: string,
+		query: Omit<PostsQuery, 'username'> = {}
+	): Promise<PostsResponse> => {
 		return await postsApi.getAll({ ...query, username });
 	},
 
@@ -117,7 +121,7 @@ export const postsApi = {
 	// Search posts
 	search: async (searchTerm: string, query: PostsQuery = {}): Promise<PostsResponse> => {
 		return await postsApi.getAll({ ...query, keyword: searchTerm });
-	},
+	}
 };
 
 // Helper functions for common operations
@@ -197,6 +201,12 @@ export const postHelpers = {
 
 	// Generate slug from nospace title
 	getSlug: (post: Post): string => {
-		return post.nospace_title || post.title.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+		return (
+			post.nospace_title ||
+			post.title
+				.toLowerCase()
+				.replace(/[^a-z0-9]/g, '-')
+				.replace(/-+/g, '-')
+		);
 	}
 };

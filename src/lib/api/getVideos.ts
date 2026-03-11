@@ -1,5 +1,8 @@
 import { videosApi, type Video } from './videos';
 
+// Re-export Video type for convenience
+export type { Video };
+
 // Video helpers for formatting and processing
 export const videoHelpers = {
 	// Format date for display
@@ -17,7 +20,7 @@ export const videoHelpers = {
 	// Get featured thumbnail
 	getFeaturedThumbnail: (video: Video): string => {
 		return (
-			video.thumbnails?.original || video.thumbnails?.small || '/images/default-video-thumbnail.jpg'
+			video.thumbnails || '/images/default-video-thumbnail.jpg'
 		);
 	},
 

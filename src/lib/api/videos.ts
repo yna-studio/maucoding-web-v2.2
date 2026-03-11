@@ -45,23 +45,23 @@ export const videosApi = {
 	// Get all videos with optional query parameters
 	getAll: async (query: VideosQuery = {}): Promise<VideosResponse> => {
 		const params = new URLSearchParams();
-		
+
 		if (query.page !== undefined) params.append('page', query.page.toString());
 		if (query.limit !== undefined) params.append('limit', query.limit.toString());
 		if (query.search !== undefined) params.append('search', query.search);
 		if (query.tag !== undefined) params.append('tag', query.tag);
 		if (query.username !== undefined) params.append('username', query.username);
 		if (query.notid) params.append('notid', query.notid);
-		
+
 		const queryString = params.toString();
 		const endpoint = queryString ? `/videos?${queryString}` : '/videos';
-		
-		return await apiClient.get(endpoint) as unknown as VideosResponse;
+
+		return (await apiClient.get(endpoint)) as unknown as VideosResponse;
 	},
 
 	// Get video by ID
 	getById: async (id: string): Promise<Video> => {
-		return await apiClient.get(`/video/${id}`) as unknown as Video;
+		return (await apiClient.get(`/video/${id}`)) as unknown as Video;
 	},
 
 	// Get videos by tag
@@ -70,7 +70,10 @@ export const videosApi = {
 	},
 
 	// Get videos by author
-	getByAuthor: async (username: string, query: Omit<VideosQuery, 'username'> = {}): Promise<VideosResponse> => {
+	getByAuthor: async (
+		username: string,
+		query: Omit<VideosQuery, 'username'> = {}
+	): Promise<VideosResponse> => {
 		return await videosApi.getAll({ ...query, username });
 	},
 

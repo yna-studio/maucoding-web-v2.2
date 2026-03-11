@@ -53,7 +53,7 @@
 				console.error('Failed to fetch tags:', tagsResponse.reason);
 				tagsError = 'Gagal memuat topik. Silakan coba lagi.';
 			}
-		} catch (err: any) {
+		} catch (err: unknown) {
 			console.error('Unexpected error:', err);
 		} finally {
 			postsLoading = false;
@@ -77,8 +77,10 @@
 		<div class="flex flex-wrap justify-center gap-3">
 			{#if tagsLoading}
 				<!-- Skeleton loading for tags -->
-				{#each Array(8) as _}
-					<div class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 animate-pulse">
+				{#each Array(8) as _, i}
+					<div
+						class="inline-flex items-center bg-white px-4 py-2 rounded-full border border-gray-200 animate-pulse"
+					>
 						<div class="h-4 bg-gray-300 rounded w-16 mr-2"></div>
 						<div class="h-3 bg-gray-300 rounded w-8"></div>
 					</div>
@@ -115,7 +117,7 @@
 		<!-- Loading State -->
 		{#if postsLoading}
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-				{#each Array(3) as _}
+				{#each Array(3) as _, i}
 					<div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
 						<div class="h-48 bg-gray-300"></div>
 						<div class="p-6">
@@ -152,8 +154,7 @@
 						date={postHelpers.formatDate(post.created_on)}
 						readTime={postHelpers.getReadingTime(post.content)}
 						views={`${post.views} views`}
-						tags={post.tags}
-						postUrl={postHelpers.getPostUrl(post)}
+						tags={post.tags.map((tag) => tag)}
 					/>
 				{/each}
 			</div>
@@ -184,7 +185,7 @@
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 			{#if videosLoading}
 				<!-- Loading skeleton for videos -->
-				{#each Array(3) as _}
+				{#each Array(3) as _, i}
 					<div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
 						<div class="h-48 bg-gray-300"></div>
 						<div class="p-4">
@@ -213,16 +214,10 @@
 					<VideoCard
 						id={video._id}
 						title={video.title}
-						description={video.description}
-						thumbnail={video.thumbnails}
-						author={videoHelpers.getAuthorName(video)}
-						authorUrl={videoHelpers.getAuthorUrl(video)}
-						authorAvatar={videoHelpers.getAuthorAvatar(video)}
+						description={postHelpers.getExcerpt(video.description)}
+						thumbnail={videoHelpers.getFeaturedThumbnail(video)}
 						createdAt={videoHelpers.formatDate(video.createdAt)}
-						duration={videoHelpers.getDuration(video)}
 						views={videoHelpers.formatViews(video.views)}
-						videoUrl={videoHelpers.getEmbedUrl(video)}
-						tags={videoHelpers.getTags(video)}
 					/>
 				{/each}
 			{/if}

@@ -10,7 +10,7 @@
 	}
 </script>
 
-<header 
+<header
 	class="bg-white shadow-sm border-b border-gray-200 transition-all duration-300 ease-in-out"
 	class:fixed={isSticky}
 	class:translate-y-0={headerVisible && !isSticky}
@@ -25,8 +25,8 @@
 			<!-- Logo -->
 			<div class="flex-shrink-0">
 				<a href="/" class="flex items-center">
-					<img 
-						src="/images/MauCoding v3 - long mini.png" 
+					<img
+						src="/images/MauCoding v3 - long mini.png"
 						alt="MauCoding"
 						class="h-8 w-auto hover:opacity-80 transition-opacity"
 					/>
@@ -61,7 +61,12 @@
 					on:click={toggleMobileMenu}
 				>
 					<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M4 6h16M4 12h16M4 18h16"
+						/>
 					</svg>
 				</button>
 			</div>
@@ -73,14 +78,14 @@
 				<a
 					href="/posts"
 					class="text-gray-700 hover:text-indigo-600 block px-3 py-2 text-base font-medium transition-colors"
-					on:click={() => mobileMenuOpen = false}
+					on:click={() => (mobileMenuOpen = false)}
 				>
 					Posts
 				</a>
 				<a
 					href="/videos"
 					class="text-gray-700 hover:text-indigo-600 block px-3 py-2 text-base font-medium transition-colors"
-					on:click={() => mobileMenuOpen = false}
+					on:click={() => (mobileMenuOpen = false)}
 				>
 					Videos
 				</a>

@@ -17,26 +17,17 @@
 	function generateInstagramCaption(): string {
 		// Get current URL
 		const url = typeof window !== 'undefined' ? window.location.href : postUrl;
-		
+
 		// Get first 200 characters of content and remove HTML
 		const plainText = postContent?.replace(/<[^>]*>/g, '');
-		const excerpt = plainText?.substring(0, 200).trim() + "...";
-		
+		const excerpt = plainText?.substring(0, 200).trim() + '...';
+
 		// Convert tags to hashtags
-		const hashtags = postTags.map(tag => `#${tag.replace(/\s+/g, '')}`).join(' ');
-		
+		const hashtags = postTags.map((tag) => `#${tag.replace(/\s+/g, '')}`).join(' ');
+
 		// Build caption with proper spacing
-		const caption = [
-			postTitle,
-			'',
-			url,
-			'',
-			excerpt,
-			'',
-			hashtags,
-			''
-		].join('\n');
-		
+		const caption = [postTitle, '', url, '', excerpt, '', hashtags, ''].join('\n');
+
 		return caption;
 	}
 
@@ -51,14 +42,14 @@
 			document.body.appendChild(textArea);
 			textArea.focus();
 			textArea.select();
-			
+
 			try {
 				document.execCommand('copy');
 				snackbar.success(successMessage);
 			} catch (fallbackErr) {
 				snackbar.error('Failed to copy to clipboard');
 			}
-			
+
 			document.body.removeChild(textArea);
 		}
 	}

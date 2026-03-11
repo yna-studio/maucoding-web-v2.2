@@ -12,7 +12,9 @@
 	}
 
 	$: pageTitle = tagname ? `Posts dengan tag "${tagname}"` : 'Posts';
-	$: pageDescription = tagname ? `Tutorial dan artikel dengan tag ${tagname} dari komunitas MauCoding` : 'Tutorial dan artikel terbaru dari komunitas MauCoding';
+	$: pageDescription = tagname
+		? `Tutorial dan artikel dengan tag ${tagname} dari komunitas MauCoding`
+		: 'Tutorial dan artikel terbaru dari komunitas MauCoding';
 	$: emptyMessage = 'Belum ada postingan dengan tag ini.';
 	$: query = tagname ? { tag: tagname } : {};
 	$: breadcrumbItems = [
@@ -22,10 +24,4 @@
 	];
 </script>
 
-<PostListing
-	{pageTitle}
-	{pageDescription}
-	{breadcrumbItems}
-	{query}
-	{emptyMessage}
-/>
+<PostListing {pageTitle} {pageDescription} {breadcrumbItems} {query} {emptyMessage} />

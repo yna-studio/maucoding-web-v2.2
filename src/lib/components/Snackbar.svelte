@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fly, fade } from 'svelte/transition';
+	import { fly } from 'svelte/transition';
 	import { createEventDispatcher } from 'svelte';
 
 	export let show = false;
@@ -9,7 +9,7 @@
 
 	const dispatch = createEventDispatcher();
 
-	let timeoutId: number;
+	let timeoutId: ReturnType<typeof setTimeout>;
 
 	function close() {
 		show = false;
@@ -105,7 +105,16 @@
 					class="inline-flex text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
 				>
 					<span class="sr-only">Close</span>
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
 						<line x1="18" y1="6" x2="6" y2="18"></line>
 						<line x1="6" y1="6" x2="18" y2="18"></line>
 					</svg>

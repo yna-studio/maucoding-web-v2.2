@@ -1,9 +1,8 @@
 <script lang="ts">
 	import Snackbar from './Snackbar.svelte';
-	import { snackbar } from '$lib/stores/snackbar';
+	import { snackbar, type SnackbarMessage } from '$lib/stores/snackbar';
 
-	let messages = [];
-	let messageMap = new Map();
+	let messages: SnackbarMessage[] = [];
 
 	// Subscribe to snackbar store
 	snackbar.subscribe((msgs) => {

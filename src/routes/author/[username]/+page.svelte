@@ -12,7 +12,9 @@
 	}
 
 	$: pageTitle = username ? `Posts oleh ${username}` : 'Posts';
-	$: pageDescription = username ? `Tutorial dan artikel oleh ${username} dari komunitas MauCoding` : 'Tutorial dan artikel terbaru dari komunitas MauCoding';
+	$: pageDescription = username
+		? `Tutorial dan artikel oleh ${username} dari komunitas MauCoding`
+		: 'Tutorial dan artikel terbaru dari komunitas MauCoding';
 	$: emptyMessage = 'Belum ada postingan dari penulis ini.';
 	$: query = username ? { username } : {};
 	$: breadcrumbItems = [
@@ -22,10 +24,4 @@
 	];
 </script>
 
-<PostListing
-	{pageTitle}
-	{pageDescription}
-	{breadcrumbItems}
-	{query}
-	{emptyMessage}
-/>
+<PostListing {pageTitle} {pageDescription} {breadcrumbItems} {query} {emptyMessage} />

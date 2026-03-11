@@ -9,18 +9,20 @@ Before running this project, make sure you have the following installed:
 ### Required Software
 
 - **Node.js** (v18.0.0 or higher)
+
   ```bash
   # Check your Node.js version
   node --version
-  
+
   # Install Node.js from https://nodejs.org if not installed
   ```
 
 - **pnpm** (v8.0.0 or higher)
+
   ```bash
   # Install pnpm globally
   npm install -g pnpm
-  
+
   # Or check if already installed
   pnpm --version
   ```
@@ -30,22 +32,26 @@ Before running this project, make sure you have the following installed:
 This project is built with:
 
 ### Frontend Framework
+
 - **SvelteKit** - Full-stack web framework for Svelte
 - **Svelte 5** - Reactive UI library
 - **TypeScript** - Type-safe JavaScript
 
 ### Styling & UI
+
 - **Tailwind CSS** - Utility-first CSS framework
 - **PostCSS** - CSS transformation tool
 - **Autoprefixer** - CSS vendor prefixing
 
 ### Development Tools
+
 - **Vite** - Build tool and development server
 - **ESLint** - Code linting and formatting
 - **Prettier** - Code formatting
 - **Svelte Check** - TypeScript and Svelte type checking
 
 ### Package Manager
+
 - **pnpm** - Fast, disk space efficient package manager
 
 ## Getting Started
@@ -143,6 +149,7 @@ pnpm preview
 This project uses `@sveltejs/adapter-auto` for deployment. The adapter automatically detects the deployment environment and configures the build accordingly.
 
 Supported deployment platforms include:
+
 - Vercel
 - Netlify
 - Cloudflare Pages

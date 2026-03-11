@@ -6,7 +6,7 @@ import { env } from '$env/dynamic/private';
 export const GET: RequestHandler = async ({ params }) => {
 	try {
 		const { post_id } = params;
-		
+
 		if (!post_id) {
 			return error(400, 'Post ID is required');
 		}
@@ -34,22 +34,21 @@ export const GET: RequestHandler = async ({ params }) => {
 				'Access-Control-Allow-Headers': 'Content-Type'
 			}
 		});
-
 	} catch (err: any) {
 		console.error('Post detail API error:', err);
-		
+
 		// Handle different types of errors
 		if (err.response) {
 			const status = err.response.status;
 			const message = err.response.data?.message || 'Failed to fetch post detail';
-			
+
 			if (status === 404) {
 				return error(404, 'Post not found');
 			}
-			
+
 			return error(status, message);
 		}
-		
+
 		// Network or other errors
 		return error(500, 'Internal server error');
 	}
