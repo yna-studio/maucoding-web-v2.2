@@ -2,6 +2,7 @@
 	import '../app.css';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import SnackbarContainer from '$lib/components/SnackbarContainer.svelte';
 </script>
 
 <svelte:head>
@@ -39,3 +40,5 @@
 	
 	<Footer />
 </div>
+
+<SnackbarContainer />

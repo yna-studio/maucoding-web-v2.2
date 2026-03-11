@@ -19,7 +19,6 @@
 	function getIdFromSlug(slug: string): string {
 		const parts = slug.split('-');
 		const id = parts[parts.length - 1] || '';
-		console.log('id', id);
 		return id;
 	}
 
@@ -255,6 +254,10 @@
 					readTime={postHelpers.getReadingTime(post.content)}
 					views={post.views}
 					date={formattedDate}
+					postTitle={post.title}
+					postContent={post.content}
+					postTags={post.tags}
+					postUrl={shareUrl}
 				/>
 
 				<!-- Tags -->
