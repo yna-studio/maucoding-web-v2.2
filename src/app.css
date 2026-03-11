@@ -2,8 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+.container {
+	max-width: 950px;
+	width: 100%;
+	margin: 0 auto;
+}
+
 /* Restore default list styling for post content */
-ol, ul, menu {
+article ol, article ul {
 	list-style: revert;
 	margin: revert;
 	padding: revert;
@@ -28,3 +34,6 @@ ol, ul, menu {
 .prose li {
 	margin-bottom: 0.5rem;
 }
+
+/* Responsive selectors for Tailwind compatibility */
+/* end of responsive style */
