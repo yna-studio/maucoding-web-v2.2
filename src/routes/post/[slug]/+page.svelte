@@ -277,40 +277,66 @@
 			<!-- Article Content -->
 			<div class="max-w-2xl mx-auto prose prose-lg text-gray-700 leading-relaxed overflow-x-hidden">
 				{@html post.content
-					.replace(/<h2>/g, '<h2 class="text-3xl font-bold mt-12 mb-6 text-gray-900">')
-					.replace(/<\/h2>/g, '</h2>')
-					.replace(/<h3>/g, '<h3 class="text-2xl font-semibold mt-10 mb-4 text-gray-900">')
-					.replace(/<\/h3>/g, '</h3>')
-					.replace(/<h4>/g, '<h4 class="text-xl font-semibold mt-8 mb-3 text-gray-900">')
-					.replace(/<\/h4>/g, '</h4>')
-					.replace(/<p>/g, '<p class="my-6 text-base leading-relaxed">')
+					.replace(/\u003ch2([^\u003e]*)\u003e/g, (m, attrs) => {
+						if (/class=\"[^\"]*\"/.test(attrs)) {
+							return `\u003ch2${attrs.replace(/class=\"([^\"]*)\"/, (m2, cls) => `class=\"${cls} text-3xl font-bold mt-12 mb-6 text-gray-900\"`)}\u003e`;
+						} else {
+							return `\u003ch2 class=\"text-3xl font-bold mt-12 mb-6 text-gray-900\"${attrs}\u003e`;
+						}
+					})
+					.replace(/\u003c\/h2\u003e/g, '\u003c/h2\u003e')
+					.replace(/\u003ch3([^\u003e]*)\u003e/g, (m, attrs) => {
+						if (/class=\"[^\"]*\"/.test(attrs)) {
+							return `\u003ch3${attrs.replace(/class=\"([^\"]*)\"/, (m2, cls) => `class=\"${cls} text-2xl font-semibold mt-10 mb-4 text-gray-900\"`)}\u003e`;
+						} else {
+							return `\u003ch3 class=\"text-2xl font-semibold mt-10 mb-4 text-gray-900\"${attrs}\u003e`;
+						}
+					})
+					.replace(/\u003c\/h3\u003e/g, '\u003c/h3\u003e')
+					.replace(/\u003ch4([^\u003e]*)\u003e/g, (m, attrs) => {
+						if (/class=\"[^\"]*\"/.test(attrs)) {
+							return `\u003ch4${attrs.replace(/class=\"([^\"]*)\"/, (m2, cls) => `class=\"${cls} text-xl font-semibold mt-8 mb-3 text-gray-900\"`)}\u003e`;
+						} else {
+							return `\u003ch4 class=\"text-xl font-semibold mt-8 mb-3 text-gray-900\"${attrs}\u003e`;
+						}
+					})
+					.replace(/\u003c\/h4\u003e/g, '\u003c/h4\u003e')
+					.replace(/\u003cp\u003e/g, '\u003cp class=\"my-6 text-base leading-relaxed\"\u003e')
 					.replace(
-						/<pre>/g,
-						'<pre class="bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto my-8 text-sm">'
+						/\u003cpre\u003e/g,
+						'\u003cpre class=\"bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto my-8 text-sm\"\u003e'
 					)
-					.replace(/<\/pre>/g, '</pre>')
+					.replace(/\u003c\/pre\u003e/g, '\u003c/pre\u003e')
 					.replace(
-						/<code>/g,
-						'<code class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm font-mono">'
+						/\u003ccode\u003e/g,
+						'\u003ccode class=\"bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm font-mono\"\u003e'
 					)
-					.replace(/<\/code>/g, '</code>')
-					.replace(/<ul>/g, '<ul class="list-disc list-inside my-6 space-y-3">')
-					.replace(/<ol>/g, '<ol class="list-decimal list-outside my-6 ml-6 space-y-4">')
-					.replace(/<li>/g, '<li class="text-base leading-relaxed pl-1">')
+					.replace(/\u003c\/code\u003e/g, '\u003c/code\u003e')
+					.replace(/\u003cul\u003e/g, '\u003cul class=\"list-disc list-inside my-6 space-y-3\"\u003e')
+					.replace(/\u003col\u003e/g, '\u003col class=\"list-decimal list-outside my-6 ml-6 space-y-4\"\u003e')
+					.replace(/\u003cli\u003e/g, '\u003cli class=\"text-base leading-relaxed pl-1\"\u003e')
 					.replace(
-						/<blockquote>/g,
-						'<blockquote class="border-l-4 border-indigo-500 pl-6 my-8 italic text-gray-600">'
+						/\u003cblockquote\u003e/g,
+						'\u003cblockquote class=\"border-l-4 border-indigo-500 pl-6 my-8 italic text-gray-600\"\u003e'
 					)
-					.replace(/<\/blockquote>/g, '</blockquote>')
+					.replace(/\u003c\/blockquote\u003e/g, '\u003c/blockquote\u003e')
 					.replace(
-						/<img/g,
-						'<img class="mx-auto block max-w-full h-auto my-8 rounded-lg shadow-md overflow-hidden"'
+						/\u003cimg/g,
+						'\u003cimg class=\"mx-auto block max-w-full h-auto my-8 rounded-lg shadow-md overflow-hidden\"'
 					)
-					.replace(/<figure>/g, '<figure class="my-8">')
+					.replace(/\u003cfigure\u003e/g, '\u003cfigure class=\"my-8\"\u003e')
 					.replace(
-						/<figcaption>/g,
-						'<figcaption class="text-center text-sm text-gray-600 mt-3 italic">'
-					)}
+						/\u003cfigcaption\u003e/g,
+						'\u003cfigcaption class=\"text-center text-sm text-gray-600 mt-3 italic\"\u003e'
+					)
+					// Table styling
+					.replace(/\u003ctable([^>]*)\u003e/g, (m, attrs) => `<table class="w-full text-left"${attrs}>`)
+					.replace(/\u003c\/table\u003e/g, '</table>')
+					.replace(/\u003cth([^>]*)\u003e/g, (m, attrs) => `<th class="pb-2 px-2"${attrs}>`)
+					.replace(/\u003c\/th\u003e/g, '</th>')
+					.replace(/\u003ctd([^>]*)\u003e/g, (m, attrs) => `<td class="px-2"${attrs}>`)
+					.replace(/\u003c\/td\u003e/g, '</td>')
+				}
 			</div>
 
 			<!-- Author Bio -->
