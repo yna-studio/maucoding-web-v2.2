@@ -108,6 +108,7 @@
 		property="og:description"
 		content={post ? postHelpers.getExcerpt(post.content) : 'Loading...'}
 	/>
+	<meta property="og:image" content={post ? post.image.original : 'https://maucoding.com/images/MauCoding%20v3%20-%20long%20mini.png'} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={shareUrl} />
 	<meta property="og:site_name" content="MauCoding" />
