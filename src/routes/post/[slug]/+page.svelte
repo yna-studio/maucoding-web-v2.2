@@ -7,13 +7,15 @@
 	import MetaInfo from '$lib/components/MetaInfo.svelte';
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
 
+	export let data: { post: Post | null; error: string | null }; //receives data from server load 
+
 	// Post data from API
-	let post: Post | null = null;
-	let loading = true;
+	let post: Post | null = data?.post || null;
+	let loading: boolean = true;
 	let error: string | null = null;
 	let slug: string = '';
 	let relatedPosts: Post[] = [];
-	let loadingRelated = true;
+	let loadingRelated: boolean = true;
 
 	// Extract ID from slug (last part after hyphen)
 	function getIdFromSlug(slug: string): string {
@@ -40,8 +42,8 @@
 				return;
 			}
 
-			// Fetch post from backend
-			post = await postHelpers.getById(postId);
+			// Fetch post from backend (client request) if server request didn't provide it
+			if(!post) post = await postHelpers.getById(postId);
 
 			// Fetch related posts (exclude current post, limit 6)
 			if (post) {
@@ -64,70 +66,6 @@
 			error = 'Gagal memuat postingan. Silakan coba lagi.';
 
 			// Fallback to sample data if API fails
-			post = {
-				_id: 'sample',
-				title: 'Membangun Aplikasi Web Modern dengan React Hooks dan State Management',
-				excerpt:
-					'Pelajari cara membangun aplikasi web yang interaktif dan responsif menggunakan React Hooks terbaru.',
-				content: `
-					<p>React Hooks telah mengubah cara kita menulis komponen React. Dengan Hooks, kita bisa menggunakan state dan fitur React lainnya tanpa harus menulis class component.</p>
-					
-					<h2>useState Hook</h2>
-					<p>useState adalah Hook yang paling dasar dan sering digunakan. Hook ini memungkinkan komponen fungsional untuk memiliki state lokal.</p>
-					
-					<pre><code>const [count, setCount] = useState(0);</code></pre>
-					
-					<h2>useEffect Hook</h2>
-					<p>useEffect digunakan untuk efek samping seperti data fetching, subscription, atau manipulasi DOM secara manual.</p>
-					
-					<pre><code>useEffect(() => {
-  document.title = \`Count: \${count}\`;
-}, [count]);</code></pre>
-					
-					<h2>Custom Hooks</h2>
-					<p>Anda juga bisa membuat custom Hooks untuk memisahkan logika bisnis yang bisa digunakan kembali di berbagai komponen.</p>
-					
-					<pre><code>const useCounter = (initialValue = 0) => {
-  const [count, setCount] = useState(initialValue);
-  return { count, setCount };
-};</code></pre>
-					
-					<h2>Best Practices</h2>
-					<ul>
-						<li>Selalu mulai nama Hook dengan "use"</li>
-						<li>Gunakan useCallback untuk optimasi performa</li>
-						<li>Pisahkan logika kompleks ke custom Hooks</li>
-						<li>Hindari side effects yang tidak perlu</li>
-					</ul>
-					
-					<p>Dengan menguasai React Hooks dengan baik, Anda bisa menulis kode yang lebih bersih, mudah dibaca, dan mudah diuji.</p>
-				`,
-				author: {
-					fullname: 'John Doe',
-					username: 'john-doe',
-					avatar: {
-						original: 'https://via.placeholder.com/150/150/3B82F6/FFFFFF?text=JD',
-						small: 'https://via.placeholder.com/150/150/3B82F6/FFFFFF?text=JD'
-					}
-				},
-				created_on: Math.floor(Date.now() / 1000),
-				updated_on: Math.floor(Date.now() / 1000),
-				views: 1200,
-				comments: 0,
-				tags: [{ name: 'JavaScript' }, { name: 'React' }, { name: 'Hooks' }],
-				app: {},
-				draft: false,
-				video: '',
-				lang: 'id',
-				image: {
-					original:
-						'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE=',
-					small:
-						'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampel-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE=',
-					600: 'https://media.istockphoto.com/id/1254940240/id/foto/tampilan-close-up-hand-taking-home-membuat-sampul-roti-gandum-dalam-festival-luar-ruangan-roti.jpg?s=1024x1024&w=is&k=20&c=kZu-23jpmLTNBElKPbPbOpYDxOMN31tPgiwO_pc_qEE='
-				},
-				nospace_title: ''
-			};
 			loadingRelated = false;
 		} finally {
 			loading = false;
@@ -276,6 +214,7 @@
 
 			<!-- Article Content -->
 			<div class="max-w-2xl mx-auto prose prose-lg text-gray-700 leading-relaxed overflow-x-hidden">
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html post.content
 					.replace(/\u003ch2([^\u003e]*)\u003e/g, (m, attrs) => {
 						if (/class=\"[^\"]*\"/.test(attrs)) {

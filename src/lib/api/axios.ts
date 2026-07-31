@@ -1,8 +1,9 @@
 import axios from 'axios';
+import { env } from '$env/dynamic/public';
 
 // Create an Axios instance for API gateway
 const api = axios.create({
-	baseURL: import.meta.env.VITE_API_BASE_URL || '/api', // Use local API gateway
+	baseURL: `${typeof window === "undefined" ? env.PUBLIC_MCDG_WEB_HOST : ""}/api`, // Use local API gateway
 	timeout: 30000, // Increased timeout for gateway
 	headers: {
 		'Content-Type': 'application/json'
