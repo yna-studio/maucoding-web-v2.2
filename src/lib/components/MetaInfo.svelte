@@ -82,11 +82,6 @@
 
 <!-- Meta Info -->
 <div class="flex flex-wrap items-center justify-center gap-4 text-gray-600 mb-8 relative">
-	<!-- Dropdown Container -->
-	<div class="dropdown-container absolute right-0 top-1/2 -translate-y-1/2">
-		<DropdownMenu items={dropdownItems} />
-	</div>
-
 	<div class="flex flex-wrap items-center justify-center gap-4">
 		<div class="flex items-center">
 			<img style="padding-right: 10px; width: 24px" src={readTimeIcon} alt="Total Read Time icon" />
@@ -99,6 +94,10 @@
 		<div class="flex items-center">
 			<img style="padding-right: 10px; width: 24px" src={dateIcon} alt="Date create icon" />
 			<span>{date}</span>
+		</div>
+		<!-- Dropdown Container -->
+		<div class="dropdown-container">
+			<DropdownMenu items={dropdownItems} />
 		</div>
 	</div>
 </div>
