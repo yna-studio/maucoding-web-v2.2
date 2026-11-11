@@ -182,7 +182,7 @@ export const postHelpers = {
 	// Get reading time from content
 	getReadingTime: (content: string): string => {
 		const wordsPerMinute = 200;
-		const words = content.replace(/<[^>]*>/g, '').split(/\s+/).length;
+		const words = content?.replace(/<[^>]*>/g, '').split(/\s+/).length;
 		const minutes = Math.ceil(words / wordsPerMinute);
 		return `${minutes} min read`;
 	},
@@ -194,7 +194,7 @@ export const postHelpers = {
 
 	// Get excerpt from content (first 25 words)
 	getExcerpt: (content: string): string => {
-		const plainText = content.replace(/<[^>]*>/g, '');
+		const plainText = content?.replace(/<[^>]*>/g, '');
 		const words = plainText.split(/\s+/).slice(0, 25);
 		return words.join(' ') + (words.length >= 25 ? '...' : '');
 	},
