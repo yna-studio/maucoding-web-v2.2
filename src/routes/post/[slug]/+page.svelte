@@ -7,7 +7,7 @@
 	import MetaInfo from '$lib/components/MetaInfo.svelte';
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
 
-	export let data: { post: Post | null; error: string | null }; //receives data from server load 
+	export let data: { post: Post | null; error: string | null }; //receives data from server load
 
 	// Post data from API
 	let post: Post | null = data?.post || null;
@@ -43,7 +43,7 @@
 			}
 
 			// Fetch post from backend (client request) if server request didn't provide it
-			if(!post) post = await postHelpers.getById(postId);
+			if (!post) post = await postHelpers.getById(postId);
 
 			// Fetch related posts (exclude current post, limit 6)
 			if (post) {
@@ -108,7 +108,12 @@
 		property="og:description"
 		content={post ? postHelpers.getExcerpt(post.content) : 'Loading...'}
 	/>
-	<meta property="og:image" content={post ? post.image.original : 'https://maucoding.com/images/MauCoding%20v3%20-%20long%20mini.png'} />
+	<meta
+		property="og:image"
+		content={post
+			? post.image.original
+			: 'https://maucoding.com/images/MauCoding%20v3%20-%20long%20mini.png'}
+	/>
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={shareUrl} />
 	<meta property="og:site_name" content="MauCoding" />
