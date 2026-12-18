@@ -22,6 +22,7 @@ cat > /root/apps/maucoding-web-v2.2/.env << EOF
 PRIVATE_MCDG_BE_HOST=http://103.161.185.25:19091
 PUBLIC_MCDG_WEB_HOST=https://maucoding.com
 PRIVATE_APP_KEY=oopsreview-development
+PRIVATE_MCDG_SEAL=${PRIVATE_MCDG_SEAL:-}
 EOF
 
 # Change to app directory

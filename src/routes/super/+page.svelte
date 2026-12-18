@@ -1,48 +1,20 @@
 <script lang="ts">
-	import { authApi } from '$lib/api/axios';
+	import { enhance } from '$app/forms';
+	import type { SubmitFunction } from '@sveltejs/kit';
+	import type { ActionData } from './$types';
 
-	let username = '';
-	let password = '';
+	export let form: ActionData;
+
 	let loading = false;
-	let errorMessage = '';
-	let successMessage = '';
 
-	async function handleSubmit() {
-		errorMessage = '';
-		successMessage = '';
-
-		const trimmedUsername = username.trim();
-		if (!trimmedUsername || !password) {
-			errorMessage = 'Username dan password wajib diisi.';
-			return;
-		}
-
+	const handleSubmit: SubmitFunction = () => {
 		loading = true;
 
-		try {
-			const response: any = await authApi.login({ username: trimmedUsername, password });
-			const token =
-				response?.token ||
-				response?.access_token ||
-				response?.result?.token ||
-				response?.result?.access_token ||
-				response?.data?.token;
-
-			if (typeof window !== 'undefined' && token) {
-				localStorage.setItem('token', token);
-			}
-
-			successMessage = 'Login berhasil.';
-		} catch (err: any) {
-			console.error('Login failed:', err);
-			errorMessage =
-				err?.response?.data?.message ||
-				err?.response?.data?.error ||
-				'Login gagal. Periksa kembali username dan password Anda.';
-		} finally {
+		return async ({ update }) => {
+			await update();
 			loading = false;
-		}
-	}
+		};
+	};
 </script>
 
 <svelte:head>
@@ -59,34 +31,24 @@
 			<p class="mt-1 text-sm text-gray-500">Masuk ke halaman super admin.</p>
 		</div>
 
-		{#if errorMessage}
+		{#if form?.error}
 			<div
-				class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+				class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
 				role="alert"
 			>
-				{errorMessage}
+				{form.error}
 			</div>
 		{/if}
 
-		{#if successMessage}
-			<div
-				class="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700"
-				role="status"
-			>
-				{successMessage}
-			</div>
-		{/if}
-
-		<form on:submit|preventDefault={handleSubmit} class="space-y-4">
+		<form method="POST" use:enhance={handleSubmit} class="space-y-4">
 			<div>
-				<label for="username" class="block text-sm font-medium text-gray-700 mb-1.5">Username</label
-				>
+				<label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
 				<input
-					id="username"
-					name="username"
-					type="text"
-					bind:value={username}
-					placeholder="Masukkan username"
+					id="email"
+					name="email"
+					type="email"
+					value={form?.email ?? ''}
+					placeholder="Masukkan email"
 					autocomplete="username"
 					required
 					class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-colors"
@@ -100,7 +62,6 @@
 					id="password"
 					name="password"
 					type="password"
-					bind:value={password}
 					placeholder="Masukkan password"
 					autocomplete="current-password"
 					required
