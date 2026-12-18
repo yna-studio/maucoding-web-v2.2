@@ -38,7 +38,7 @@ export const actions: Actions = {
 		const password = formData.get('password')?.toString() ?? '';
 
 		if (!email || !password) {
-			return fail(400, { email, error: 'Email dan password wajib diisi.' });
+			return fail(400, { email, error: 'Email and password are required.' });
 		}
 
 		const backendHost = env.PRIVATE_MCDG_BE_HOST;
@@ -46,7 +46,7 @@ export const actions: Actions = {
 
 		if (!backendHost || !seal) {
 			console.error('Super login configuration is incomplete');
-			return fail(500, { email, error: 'Konfigurasi login belum lengkap.' });
+			return fail(500, { email, error: 'Login configuration is incomplete.' });
 		}
 
 		let data: LoginResponse | string;
@@ -70,7 +70,7 @@ export const actions: Actions = {
 			console.error('Super login request failed:', err);
 			return fail(502, {
 				email,
-				error: 'Tidak dapat terhubung ke server login. Silakan coba lagi.'
+				error: 'Unable to connect to the login server. Please try again.'
 			});
 		}
 
@@ -81,7 +81,7 @@ export const actions: Actions = {
 				email,
 				error:
 					(typeof data === 'string' ? data : data?.message) ||
-					'Login gagal. Periksa kembali email dan password Anda.'
+					'Login failed. Please check your email and password.'
 			});
 		}
 

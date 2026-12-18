@@ -28,7 +28,7 @@
 	>
 		<div class="text-center mb-6">
 			<h1 class="super-title text-xl font-bold">Super Login</h1>
-			<p class="mt-1 text-sm text-gray-500">Masuk ke halaman super admin.</p>
+			<p class="mt-1 text-sm text-gray-500">Sign in to the super admin area.</p>
 		</div>
 
 		{#if form?.error}
@@ -48,7 +48,7 @@
 					name="email"
 					type="email"
 					value={form?.email ?? ''}
-					placeholder="Masukkan email"
+					placeholder="Enter your email"
 					autocomplete="username"
 					required
 					class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-colors"
@@ -62,7 +62,7 @@
 					id="password"
 					name="password"
 					type="password"
-					placeholder="Masukkan password"
+					placeholder="Enter your password"
 					autocomplete="current-password"
 					required
 					class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-colors"
@@ -89,9 +89,9 @@
 							d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
 						></path>
 					</svg>
-					Memproses...
+					Signing in...
 				{:else}
-					Masuk
+					Login
 				{/if}
 			</button>
 		</form>

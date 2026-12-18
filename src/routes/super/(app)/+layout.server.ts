@@ -4,9 +4,9 @@ import {
 	decodeSuperSession,
 	type SuperSession
 } from '$lib/server/superSession';
-import type { PageServerLoad } from './$types';
+import type { LayoutServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ cookies }) => {
+export const load: LayoutServerLoad = async ({ cookies }) => {
 	const token = cookies.get(SUPER_SESSION_COOKIE);
 	const session = token ? decodeSuperSession(token) : null;
 
