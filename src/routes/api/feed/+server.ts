@@ -9,6 +9,7 @@ interface FeedPost {
 	excerpt?: string;
 	content?: string;
 	created_on?: number;
+	image?: string | { original?: string; '600'?: string; small?: string };
 }
 
 interface PostsResponse {
@@ -33,6 +34,30 @@ function createPostSlug(title: string, id: string): string {
 		.trim();
 
 	return `${kebabTitle}-${id}`;
+}
+
+function getPostImage(post: FeedPost): string | null {
+	const image = post.image;
+	if (!image) return null;
+
+	if (typeof image === 'string') {
+		return image.trim() || null;
+	}
+
+	const url = image.original || image['600'] || image.small || '';
+	return url.trim() || null;
+}
+
+function getImageMimeType(url: string): string {
+	const path = url.split('?')[0].split('#')[0].toLowerCase();
+
+	if (path.endsWith('.png')) return 'image/png';
+	if (path.endsWith('.webp')) return 'image/webp';
+	if (path.endsWith('.gif')) return 'image/gif';
+	if (path.endsWith('.avif')) return 'image/avif';
+	if (path.endsWith('.svg')) return 'image/svg+xml';
+
+	return 'image/jpeg';
 }
 
 export const GET: RequestHandler = async ({ url }) => {
@@ -69,18 +94,25 @@ export const GET: RequestHandler = async ({ url }) => {
 				typeof post.created_on === 'number' && Number.isFinite(post.created_on)
 					? `\n\t\t\t<pubDate>${new Date(post.created_on * 1000).toUTCString()}</pubDate>`
 					: '';
+			const imageUrl = getPostImage(post);
+			const imageMimeType = imageUrl ? getImageMimeType(imageUrl) : '';
+			const imageTags = imageUrl
+				? `\n\t\t\t<enclosure url="${escapeXml(imageUrl)}" length="0" type="${imageMimeType}" />
+\t\t\t<media:content url="${escapeXml(imageUrl)}" medium="image" type="${imageMimeType}" />
+\t\t\t<media:thumbnail url="${escapeXml(imageUrl)}" />`
+				: '';
 
 			return `\t\t<item>
 \t\t\t<title>${escapeXml(post.title)}</title>
 \t\t\t<link>${escapeXml(link)}</link>
 \t\t\t<guid isPermaLink="true">${escapeXml(link)}</guid>
-\t\t\t<description>${escapeXml(description)}</description>${pubDate}
+\t\t\t<description>${escapeXml(description)}</description>${imageTags}${pubDate}
 \t\t</item>`;
 		})
 		.join('\n');
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
 \t<channel>
 \t\t<title>MauCoding - Tech From Engineer Perspective</title>
 \t\t<link>${escapeXml(siteUrl)}</link>
