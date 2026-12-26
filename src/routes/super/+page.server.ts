@@ -8,6 +8,8 @@ import {
 	encodeSuperSession,
 	type SuperSession
 } from '$lib/server/superSession';
+// Google reCAPTCHA v3 token verification for the /super login action.
+import { verifyRecaptchaToken } from '$lib/server/recaptcha';
 import type { Actions, PageServerLoad } from './$types';
 
 interface LoginResponse {
@@ -47,6 +49,28 @@ export const actions: Actions = {
 		if (!backendHost || !seal) {
 			console.error('Super login configuration is incomplete');
 			return fail(500, { email, error: 'Login configuration is incomplete.' });
+		}
+
+		// Verify the reCAPTCHA v3 token before contacting the backend login API.
+		const recaptchaToken = formData.get('recaptchaToken')?.toString() ?? '';
+		const recaptcha = await verifyRecaptchaToken(recaptchaToken, { expectedAction: 'login' });
+
+		if (!recaptcha.ok) {
+			// Map reCAPTCHA failures to user-facing login errors.
+			switch (recaptcha.reason) {
+				case 'configuration':
+					return fail(500, { email, error: 'reCAPTCHA is not configured.' });
+				case 'network':
+					return fail(503, {
+						email,
+						error: 'Unable to verify reCAPTCHA right now. Please try again.'
+					});
+				default:
+					return fail(400, {
+						email,
+						error: 'reCAPTCHA verification failed. Please try again.'
+					});
+			}
 		}
 
 		let data: LoginResponse | string;

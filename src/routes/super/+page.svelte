@@ -1,18 +1,69 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { PUBLIC_GOOGLE_RECAPTCHA_SITE_KEY } from '$env/static/public';
+	import { executeRecaptcha, loadRecaptcha } from '$lib/recaptcha';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import type { ActionData } from './$types';
 
 	export let form: ActionData;
 
 	let loading = false;
+	let clientError: string | null = null;
 
-	const handleSubmit: SubmitFunction = () => {
+	const siteKey = PUBLIC_GOOGLE_RECAPTCHA_SITE_KEY;
+
+	// reCAPTCHA v3 is loaded only while this /super login page is mounted.
+	onMount(() => {
+		// Body class makes the Google badge visible only on /super.
+		document.body.classList.add('super-recaptcha-active');
+
+		// Preload the v3 script; the token itself is generated on form submit.
+		if (siteKey) {
+			loadRecaptcha(siteKey).catch((err) => console.error('Failed to preload reCAPTCHA:', err));
+		}
+
+		return () => {
+			// Hide the badge again after client-side navigation away from /super.
+			document.body.classList.remove('super-recaptcha-active');
+		};
+	});
+
+	function clearClientError() {
+		// Clear client-side errors (including reCAPTCHA errors) when the user edits inputs.
+		clientError = null;
+	}
+
+	// Generate a fresh reCAPTCHA v3 token before submitting the enhanced form.
+	const handleSubmit: SubmitFunction = async ({ formData, cancel }) => {
+		if (!siteKey) {
+			clientError = 'reCAPTCHA is not configured. Please contact the site administrator.';
+			cancel();
+			return;
+		}
+
 		loading = true;
+		clientError = null;
+
+		try {
+			// Execute reCAPTCHA with the same action name verified on the server.
+			const token = await executeRecaptcha(siteKey, 'login');
+			// Attach the single-use token to the form data for server verification.
+			formData.set('recaptchaToken', token);
+		} catch (err) {
+			console.error('reCAPTCHA execution failed:', err);
+			clientError = 'Unable to verify reCAPTCHA. Please refresh the page and try again.';
+			loading = false;
+			cancel();
+			return;
+		}
 
 		return async ({ update }) => {
-			await update();
-			loading = false;
+			try {
+				await update();
+			} finally {
+				loading = false;
+			}
 		};
 	};
 </script>
@@ -31,15 +82,17 @@
 			<p class="mt-1 text-sm text-gray-500">Sign in to the super admin area.</p>
 		</div>
 
-		{#if form?.error}
+		<!-- Also shows client-side reCAPTCHA loading/execution errors. -->
+		{#if clientError || form?.error}
 			<div
 				class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
 				role="alert"
 			>
-				{form.error}
+				{clientError || form?.error}
 			</div>
 		{/if}
 
+		<!-- use:enhance generates a reCAPTCHA v3 token via handleSubmit before POSTing. -->
 		<form method="POST" use:enhance={handleSubmit} class="space-y-4">
 			<div>
 				<label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
@@ -51,6 +104,7 @@
 					placeholder="Enter your email"
 					autocomplete="username"
 					required
+					on:input={clearClientError}
 					class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-colors"
 				/>
 			</div>
@@ -65,6 +119,7 @@
 					placeholder="Enter your password"
 					autocomplete="current-password"
 					required
+					on:input={clearClientError}
 					class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-colors"
 				/>
 			</div>

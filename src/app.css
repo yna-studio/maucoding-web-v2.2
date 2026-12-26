@@ -38,3 +38,12 @@ article ul {
 
 /* Responsive selectors for Tailwind compatibility */
 /* end of responsive style */
+
+/* Show the reCAPTCHA v3 badge only while the /super page is active.
+   SvelteKit client-side navigation keeps the badge in the DOM, so the body class
+   toggled by /super onMount/onDestroy controls its visibility. */
+body:not(.super-recaptcha-active) .grecaptcha-badge {
+	visibility: hidden !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
